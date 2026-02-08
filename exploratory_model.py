@@ -6,6 +6,15 @@ from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_
 import matplotlib.pyplot as plt
 import seaborn as sns
 import shap
+from tabpfn import TabPFNClassifier
+from sklearn.svm import SVC
+from sklearn.gaussian_process import GaussianProcessClassifier
+from sklearn.gaussian_process.kernels import *
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+from lightgbm import LGBMClassifier
+from catboost import CatBoostClassifier
 # =========================
 # 1. Load data
 # =========================
@@ -16,13 +25,21 @@ if "UBB/22" not in df.columns and "UB/22" in df.columns:
     df.rename(columns={"UB/22": "UBB/22"}, inplace=True)
 
 targets = ["Legionella", "UBB/37", "UBB/22"]
-X = df.drop(columns=targets).apply(pd.to_numeric, errors="coerce")
+# X = df.drop(columns=targets).apply(pd.to_numeric, errors="coerce")
+
+
+
+all_to_drop = targets + ["Be", "Al", "Ag", "Pb", "Ni"]
+
+# Create X by dropping all of them from df at the same time
+X = df.drop(columns=all_to_drop).apply(pd.to_numeric, errors="coerce")
+targets = ['Legionella']
 
 # =========================
 # 2. Repeated split config
 # =========================
 n_splits = 50
-test_size = 0.3
+test_size = 0.25
 
 for target in targets:
     print(f"\nProcessing target: {target}")
@@ -49,21 +66,23 @@ for target in targets:
         X_train, X_test = X_clean[train_idx], X_clean[test_idx]
         y_train, y_test = y_clean[train_idx], y_clean[test_idx]
         
-        # Train Random Forest
-        model = RandomForestClassifier(
-            n_estimators=500,
-            max_depth=None,
-            min_samples_leaf=2,
-            class_weight="balanced",
-            #random_state=42
-        )
+
+        model = Pipeline([
+            ('scaler', StandardScaler()),
+            ('svc', SVC(
+                kernel='rbf',        # Radial Basis Function is great for non-linear chemical relationships
+                probability=True,    # Allows you to use predict_proba later
+                class_weight='balanced', 
+                C=1            # Regularization parameter; lower C = more regularization
+            ))
+        ])
+        
+
         model.fit(X_train, y_train)
         y_pred = model.predict(X_test)
         
-        # Confusion matrix
         cm_total += confusion_matrix(y_test, y_pred)
         
-        # Precision, recall, F1
         precision_total += precision_score(y_test, y_pred, zero_division=0)
         recall_total += recall_score(y_test, y_pred, zero_division=0)
         f1_total += f1_score(y_test, y_pred, zero_division=0)
