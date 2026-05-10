@@ -60,7 +60,7 @@ for target in targets:
     random_f1_total = 0
     total_positives = 0
     
-    sss = StratifiedShuffleSplit(n_splits=n_splits, test_size=test_size)#, random_state=42)
+    sss = StratifiedShuffleSplit(n_splits=n_splits, test_size=test_size, random_state=42)
     
     for train_idx, test_idx in sss.split(X_clean, y_clean):
         X_train, X_test = X_clean[train_idx], X_clean[test_idx]
