@@ -1,0 +1,58 @@
+{
+    "uniform_random": {
+        "target": "Legionella",
+        "eval_cv": {
+            "scheme": "StratifiedShuffleSplit",
+            "n_splits": 50,
+            "test_size": 0.25,
+            "random_state": 99
+        },
+        "metrics": {
+            "precision_mean": 0.31737189118071474,
+            "precision_std": 0.09938358629513909,
+            "recall_mean": 0.5399999999999999,
+            "recall_std": 0.18359227230191252,
+            "f1_score_mean": 0.3975218704359908,
+            "f1_score_std": 0.12448165181266574,
+            "avg_test_positives": 7.0
+        },
+        "confusion_matrix": [
+            [
+                7.82,
+                8.18
+            ],
+            [
+                3.22,
+                3.78
+            ]
+        ]
+    },
+    "stratified_random": {
+        "target": "Legionella",
+        "eval_cv": {
+            "scheme": "StratifiedShuffleSplit",
+            "n_splits": 50,
+            "test_size": 0.25,
+            "random_state": 99
+        },
+        "metrics": {
+            "precision_mean": 0.2988001443001443,
+            "precision_std": 0.20703282177650453,
+            "recall_mean": 0.29714285714285715,
+            "recall_std": 0.18258908924194808,
+            "f1_score_mean": 0.27918301203440526,
+            "f1_score_std": 0.1551757477203238,
+            "avg_test_positives": 7.0
+        },
+        "confusion_matrix": [
+            [
+                10.62,
+                5.38
+            ],
+            [
+                4.92,
+                2.08
+            ]
+        ]
+    }
+}

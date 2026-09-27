@@ -1,0 +1,20 @@
+{
+    "svc": {
+        "target": "Legionella",
+        "stage": "tuning",
+        "best_params": {
+            "svc__C": 1.3231678400209559,
+            "svc__gamma": "auto",
+            "svc__kernel": "rbf"
+        },
+        "tuning_cv": {
+            "scheme": "RepeatedStratifiedKFold",
+            "n_splits": 5,
+            "n_repeats": 10,
+            "random_state": 1
+        },
+        "metrics": {
+            "f1_score_mean": 0.7512499722499721
+        }
+    }
+}

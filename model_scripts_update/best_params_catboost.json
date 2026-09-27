@@ -1,0 +1,23 @@
+{
+    "catboost": {
+        "target": "Legionella",
+        "stage": "tuning",
+        "best_params": {
+            "iterations": 100,
+            "learning_rate": 0.009537641842685617,
+            "depth": 7,
+            "l2_leaf_reg": 4.538138258736809,
+            "random_strength": 2.343891856823818,
+            "bagging_temperature": 0.7542419105398308
+        },
+        "tuning_cv": {
+            "scheme": "RepeatedStratifiedKFold",
+            "n_splits": 5,
+            "n_repeats": 10,
+            "random_state": 1
+        },
+        "metrics": {
+            "f1_score_mean": 0.7349803529803529
+        }
+    }
+}
