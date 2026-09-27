@@ -1,26 +1,20 @@
 """
-Script 2 of 2: Final model evaluation.
+Script 2 of 2: Final model evaluation using nested CV hyperparameters.
 
-Loads best_params_catboost.json (produced by optuna_tuning.py) and evaluates
-using StratifiedShuffleSplit with a DIFFERENT random_state and a different CV
-scheme (shuffle-split vs. tuning's k-fold) than optuna_tuning.py used. This
-guarantees no test fold here was ever seen as a validation fold during
-tuning, unlike the original setup where both scripts used
-random_state=42 and therefore shared identical splits.
+Loads hyperparameters from nested_cv_results_catboost.json (produced by
+catboost_optuna.py) and evaluates using StratifiedShuffleSplit.
 
-Output: metrics_catboost.json - same schema as optuna_tuning.py's output,
-so the two are directly comparable (tuning's internal CV estimate vs. this
-script's independent evaluation estimate).
+IMPORTANT: The nested CV produces different best_params per outer fold.
+This script uses the first fold's params for evaluation. For production,
+consider running a final Optuna search on the full dataset using the
+same procedure, and report the nested-CV score as the generalization
+estimate for "a model tuned this way".
 
-IMPORTANT LIMITATION vs. true nested CV:
-Optuna still selected hyperparameters using the FULL dataset (just via
-different folds than the ones scored here). That's a weaker guarantee than
-nested CV, where hyperparameters are re-selected inside each outer
-training fold using only that fold's data. If reviewers/reproducibility
-matter a lot for this dataset, consider the nested_cv_catboost.py version
-instead - it's slower but doesn't have this residual optimism. This
-two-script version is the practical middle ground: fast, simple to rerun,
-and free of the exact leakage bug from your original code.
+Ship handling: Ship is EXCLUDED from features (used only for grouping in
+the nested CV). This prevents leakage where ships in test folds never
+appear in training.
+
+Output: metrics_catboost.json
 """
 
 import json
@@ -36,41 +30,51 @@ from sklearn.preprocessing import StandardScaler
 from catboost import CatBoostClassifier
 
 # ==============================================================================
-# 1. LOAD DATA (identical to optuna_tuning.py)
+# 1. LOAD DATA (same features as optuna_codes/catboost_optuna.py)
 # ==============================================================================
-csv_path = "../data_fast.csv"  # <-- update if needed
+csv_path = "../data_category.csv"
 df = pd.read_csv(csv_path)
 
 if "UBB/22" not in df.columns and "UB/22" in df.columns:
     df.rename(columns={"UB/22": "UBB/22"}, inplace=True)
 
 target = "Legionella"
-all_to_drop = ["Legionella", "UBB/37", "UBB/22", "Be", "Al", "Ag", "Pb", "Ni"]
+ship_col = "Ship"
+all_to_drop = ["Legionella", "UBB/37", "UBB/22", "Be", "Al", "Ag", "Pb", "Ni", "Ship"]
 
 X = df.drop(columns=all_to_drop, errors="ignore").apply(pd.to_numeric, errors="coerce")
 y_raw = pd.to_numeric(df[target], errors="coerce")
 y = (y_raw > 0).astype(int)
 
-data = pd.concat([X, y.rename(target)], axis=1).dropna()
-X_clean = data[X.columns].values
+data = pd.concat([X, y.rename(target), df[ship_col]], axis=1).dropna()
+
+# Ship used ONLY for grouping, NOT as a feature (matches nested CV)
+X_clean = data[list(X.columns)].values
 y_clean = data[target].values
+groups_clean = data[ship_col].values
 feature_names = list(X.columns)
 
-# ==============================================================================
-# 2. LOAD TUNED HYPERPARAMETERS
-# ==============================================================================
-with open("../optuna_codes/best_params_catboost.json", "r") as f:
-    tuning_output = json.load(f)
+print(f"Clean dataset: {X_clean.shape[0]} samples, {X_clean.shape[1]} features "
+      f"(ship EXCLUDED from features), {y_clean.sum()} positives "
+      f"({100 * y_clean.mean():.1f}%), "
+      f"{len(set(groups_clean))} distinct ships")
 
-best_params = tuning_output["catboost"]["best_params"]
-print("Loaded tuned hyperparameters:")
+# ==============================================================================
+# 2. LOAD HYPERPARAMETERS FROM NESTED CV RESULTS
+# ==============================================================================
+with open("../optuna_codes/nested_cv_results_catboost.json", "r") as f:
+    nested_results = json.load(f)
+
+# Use first fold's best params (each fold has different params in nested CV)
+best_params = nested_results["catboost"]["per_fold_results"][0]["best_params"]
+print("Loaded hyperparameters from nested CV (fold 1):")
 for k, v in sorted(best_params.items()):
     print(f"  -> {k}: {v}")
 
 # ==============================================================================
-# 3. EVALUATION CONFIG - deliberately disjoint from optuna_tuning.py
+# 3. EVALUATION CONFIG
 # ==============================================================================
-EVAL_RANDOM_STATE = 99   # must differ from optuna_tuning.py's TUNING_RANDOM_STATE=1
+EVAL_RANDOM_STATE = 99
 N_SPLITS = 50
 TEST_SIZE = 0.25
 
@@ -81,8 +85,7 @@ cm_total = np.zeros((2, 2), dtype=float)
 importance_accumulator = np.zeros(len(feature_names))
 total_positives_test = 0
 
-print(f"\nRunning {N_SPLITS} evaluation splits (random_state={EVAL_RANDOM_STATE}, "
-      f"disjoint from tuning's random_state={tuning_output['catboost']['tuning_cv']['random_state']})...")
+print(f"\nRunning {N_SPLITS} evaluation splits (random_state={EVAL_RANDOM_STATE})...")
 
 for train_idx, test_idx in sss.split(X_clean, y_clean):
     X_train, X_test = X_clean[train_idx], X_clean[test_idx]
@@ -155,7 +158,7 @@ print("\nStabilized feature importances:")
 print(importance_df.to_string(index=False, float_format=lambda x: f"{x:.2f}%"))
 
 # ==============================================================================
-# 5. EXPORT - same schema as optuna_tuning.py's output
+# 5. EXPORT
 # ==============================================================================
 output = {
     "catboost": {

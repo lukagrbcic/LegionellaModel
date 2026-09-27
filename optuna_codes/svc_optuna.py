@@ -2,19 +2,21 @@
 True nested cross-validation for SVC hyperparameter tuning + evaluation.
 
 This follows the same nested-CV procedure as the CatBoost script:
-  - OUTER loop: 5 folds x 2 repeats.
-  - INNER loop: 3 folds x 3 repeats inside each outer-train fold.
-  - Optuna searches only on the outer-train data.
+  - OUTER loop: 5 folds x 1 repeat (reduced from 2 for n=90).
+  - INNER loop: 3 folds x 1 repeat inside each outer-train fold (reduced from 3).
+  - Optuna searches only on the outer-train data (15 trials).
   - The winning parameters are refit on the full outer-train fold.
   - The untouched outer-test fold is scored exactly once.
 
 Ship handling:
   - Ship is the grouping variable and is never split across train/test.
-  - A shared ship vocabulary is persisted in ship_vocab.json.
-  - For SVC, ship_code is one-hot encoded so Ship is treated as categorical
-    rather than as an ordered numeric variable.
+  - Ship is EXCLUDED from features (only used for grouping) to avoid
+    leakage: ships in test folds may never appear in training.
 
 Output: nested_cv_results_svc.json
+
+CONFIG REDUCED FOR n=90:
+  5 outer × 15 trials × 3 inner = 225 fits total (was 9,000)
 """
 
 import json
@@ -26,7 +28,7 @@ import pandas as pd
 import optuna
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.svm import SVC
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.preprocessing import StandardScaler
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import f1_score
@@ -34,31 +36,6 @@ from sklearn.metrics import f1_score
 optuna.logging.set_verbosity(optuna.logging.WARNING)
 warnings.filterwarnings("ignore")
 logging.getLogger("optuna").setLevel(logging.WARNING)
-
-# ==============================================================================
-# 1. SHIP VOCABULARY
-# ==============================================================================
-SHIP_VOCAB_PATH = "ship_vocab.json"
-
-
-def build_ship_vocab(df, column="Ship", path=SHIP_VOCAB_PATH):
-    ships_sorted = sorted(df[column].dropna().unique())
-    vocab = {ship: i for i, ship in enumerate(ships_sorted)}
-    with open(path, "w") as f:
-        json.dump(vocab, f, indent=2, ensure_ascii=False)
-    return vocab
-
-
-def load_or_build_ship_vocab(df, column="Ship", path=SHIP_VOCAB_PATH):
-    try:
-        with open(path) as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return build_ship_vocab(df, column=column, path=path)
-
-
-def encode_ships(series, vocab):
-    return series.map(vocab).fillna(-1).astype(int)
 
 
 # ==============================================================================
@@ -70,66 +47,68 @@ df = pd.read_csv(csv_path)
 if "UBB/22" not in df.columns and "UB/22" in df.columns:
     df.rename(columns={"UB/22": "UBB/22"}, inplace=True)
 
+
 target = "Legionella"
 ship_col = "Ship"
+
 all_to_drop = [
-    "Legionella", "UBB/37", "UBB/22", "Be", "Al", "Ag", "Pb", "Ni"
+    "Legionella",
+    "UBB/37",
+    "UBB/22",
+    "Be",
+    "Al",
+    "Ag",
+    "Pb",
+    "Ni",
+    "Ship",
 ]
 
-X = df.drop(columns=all_to_drop, errors="ignore").copy()
-X = X.apply(pd.to_numeric, errors="coerce")
+X = df.drop(columns=all_to_drop, errors="ignore").apply(
+    pd.to_numeric, errors="coerce"
+)
+
 
 y_raw = pd.to_numeric(df[target], errors="coerce")
 y = (y_raw > 0).astype(int)
 
 data = pd.concat([X, y.rename(target), df[ship_col]], axis=1).dropna()
 
-ship_vocab = load_or_build_ship_vocab(data, column=ship_col)
-data["ship_code"] = encode_ships(data[ship_col], ship_vocab)
-
-NUMERIC_COLS = list(X.columns)
-SHIP_COL_NAME = "ship_code"
-FEATURE_NAMES = NUMERIC_COLS + [SHIP_COL_NAME]
-
-X_clean = data[FEATURE_NAMES]
+# Ship used ONLY for grouping (StratifiedGroupKFold), NOT as a feature
+X_clean = data[list(X.columns)]
 y_clean = data[target].values
 groups_clean = data[ship_col].values
 
 print(
     f"Clean dataset: {X_clean.shape[0]} samples, {X_clean.shape[1]} features "
-    f"(including ship_code), {y_clean.sum()} positives "
-    f"({100 * y_clean.mean():.1f}%), "
+    f"(ship EXCLUDED from features, used only for grouping), "
+    f"{y_clean.sum()} positives ({100 * y_clean.mean():.1f}%), "
     f"{len(set(groups_clean))} distinct ships"
 )
 
 
 def make_preprocessor():
-    """Scale numeric variables and one-hot encode Ship as a categorical feature."""
+    """Scale numeric variables only. Ship is excluded from features."""
     return ColumnTransformer(
         transformers=[
-            ("scale", StandardScaler(), NUMERIC_COLS),
-            (
-                "ship",
-                OneHotEncoder(handle_unknown="ignore", sparse_output=False),
-                [SHIP_COL_NAME],
-            ),
+            ("scale", StandardScaler(), list(X.columns)),
         ],
         verbose_feature_names_out=False,
     )
 
 
 # ==============================================================================
-# 3. NESTED CV CONFIG
+# 3. NESTED CV CONFIG (REDUCED FOR n=90)
 # ==============================================================================
 OUTER_RANDOM_STATE = 99
 OUTER_N_SPLITS = 5
-OUTER_N_REPEATS = 2
+OUTER_N_REPEATS = 1          # 5 outer folds total (reduced from 2)
 
 INNER_RANDOM_STATE = 1
 INNER_N_SPLITS = 3
-INNER_N_REPEATS = 3
+INNER_N_REPEATS = 1          # 3 inner folds per Optuna trial (reduced from 3)
 
-N_TRIALS = 100
+N_TRIALS = 150                # per outer fold (reduced from 100)
+# Total fits: 5 outer × 15 trials × 3 inner = 225 (was 9,000)
 
 
 def repeated_stratified_group_kfold(
@@ -338,7 +317,6 @@ if __name__ == "__main__":
                 "n_repeats": INNER_N_REPEATS,
                 "random_state": INNER_RANDOM_STATE,
             },
-            "ship_vocab_path": SHIP_VOCAB_PATH,
             "per_fold_results": outer_results,
             "metrics": {
                 "f1_score_mean": float(np.mean(test_scores)),

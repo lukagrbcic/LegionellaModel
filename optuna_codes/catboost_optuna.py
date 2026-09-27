@@ -39,22 +39,18 @@ Ship handling (group-safe):
   every fold, while still trying to balance the target class across folds
   as well as group constraints allow. There's no built-in "repeated" group
   splitter in sklearn, so repeats are emulated by re-instantiating the
-  splitter with a different random_state each time.
+  splitter with a different random_state each repeat.
 
   The ship name itself is mapped to an integer via a vocabulary dict that's
   built once and saved to ship_vocab.json, so tuning and evaluation always
   use the same codes. That integer column is passed to CatBoost via
   cat_features so it's treated as categorical, not as an ordered number.
 
-Cost warning: nested CV multiplies runtime substantially. Outer folds x
-Optuna trials x inner folds = total CatBoost fits. With the defaults below:
-  5 outer splits x 2 repeats = 10 outer folds
-  100 trials/outer fold
-  3 inner splits x 3 repeats = 9 inner folds per trial
-  => 10 * 100 * 9 = 9,000 CatBoost fits total.
-Turn N_TRIALS / inner splits / outer repeats down further if this is too
-slow for your machine; turn them up if you have compute to spare and want
-a less noisy estimate.
+CONFIG REDUCED FOR n=90:
+  5 outer splits x 1 repeat = 5 outer folds
+  15 trials/outer fold
+  3 inner splits x 1 repeat = 3 inner folds per trial
+  => 5 * 15 * 3 = 225 CatBoost fits total (reduced from 9,000)
 """
 
 import json
@@ -67,40 +63,13 @@ import optuna
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import StandardScaler, FunctionTransformer
+from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import f1_score
 from catboost import CatBoostClassifier
 
 logging.getLogger("catboost").setLevel(logging.ERROR)
 optuna.logging.set_verbosity(optuna.logging.WARNING)
 warnings.filterwarnings("ignore")
-
-# ==============================================================================
-# 1. SHIP VOCABULARY (build once, reuse everywhere)
-# ==============================================================================
-SHIP_VOCAB_PATH = "ship_vocab.json"
-
-
-def build_ship_vocab(df, column="Ship", path=SHIP_VOCAB_PATH):
-    """Fit the vocabulary once and persist it so every script uses identical codes."""
-    ships_sorted = sorted(df[column].dropna().unique())
-    vocab = {ship: i for i, ship in enumerate(ships_sorted)}
-    with open(path, "w") as f:
-        json.dump(vocab, f, indent=2, ensure_ascii=False)
-    return vocab
-
-
-def load_or_build_ship_vocab(df, column="Ship", path=SHIP_VOCAB_PATH):
-    try:
-        with open(path) as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return build_ship_vocab(df, column=column, path=path)
-
-
-def encode_ships(series, vocab):
-    # unseen ships (e.g. at future inference time) -> -1 rather than crashing
-    return series.map(vocab).fillna(-1).astype(int)
 
 
 # ==============================================================================
@@ -122,67 +91,40 @@ y = (y_raw > 0).astype(int)
 
 data = pd.concat([X, y.rename(target), df[ship_col]], axis=1).dropna()
 
-ship_vocab = load_or_build_ship_vocab(data, column=ship_col)
-data["ship_code"] = encode_ships(data[ship_col], ship_vocab)
-
-feature_names = list(X.columns) + ["ship_code"]
-SHIP_COL_NAME = "ship_code"
-NUMERIC_COLS = list(X.columns)  # everything except ship_code gets scaled
-
-# Keep X as a DataFrame (not .values) - this matters. CatBoost's cat_features
-# check inspects the array dtype: a plain numpy array is forced to a single
-# dtype (float64) once it passes through StandardScaler, so ship_code would
-# silently become a float and CatBoost would refuse cat_features entirely.
-# A DataFrame preserves per-column dtypes instead.
-X_clean = data[feature_names]
+# Ship used ONLY for grouping (StratifiedGroupKFold), NOT as a feature
+# This prevents leakage: ships in test folds may never appear in training
+X_clean = data[list(X.columns)]
 y_clean = data[target].values
 groups_clean = data[ship_col].values  # raw ship name used as the group key for splitting
 
 print(f"Clean dataset: {X_clean.shape[0]} samples, {X_clean.shape[1]} features "
-      f"(including ship_code), {y_clean.sum()} positives ({100 * y_clean.mean():.1f}%), "
+      f"(ship EXCLUDED from features, used only for grouping), {y_clean.sum()} positives ({100 * y_clean.mean():.1f}%), "
       f"{len(set(groups_clean))} distinct ships")
 
 
-def _cast_ship_col(frame, col=SHIP_COL_NAME):
-    """ColumnTransformer's pandas output still needs this: passthrough columns
-    can get upcast to float to match the scaled columns' dtype. Cast back to
-    int explicitly so CatBoost sees a genuine non-float column."""
-    frame = frame.copy()
-    frame[col] = frame[col].astype(int)
-    return frame
-
-
 def make_preprocessor():
-    """Fresh instance per fold: StandardScaler has fit state.
-    ship_code is passed through untouched (no scaling) and cast back to int
-    so CatBoost treats it as categorical via cat_features, not as an ordered
-    number."""
-    column_transformer = ColumnTransformer(
+    """Scale numeric variables only. Ship is excluded from features."""
+    return ColumnTransformer(
         transformers=[
-            ("scale", StandardScaler(), NUMERIC_COLS),
-            ("ship", "passthrough", [SHIP_COL_NAME]),
+            ("scale", StandardScaler(), list(X.columns)),
         ],
         verbose_feature_names_out=False,
     ).set_output(transform="pandas")
 
-    return Pipeline([
-        ("column_transform", column_transformer),
-        ("cast_ship", FunctionTransformer(_cast_ship_col)),
-    ])
-
 
 # ==============================================================================
-# 3. NESTED CV CONFIG
+# 3. NESTED CV CONFIG (REDUCED FOR n=90)
 # ==============================================================================
 OUTER_RANDOM_STATE = 99
 OUTER_N_SPLITS = 5
-OUTER_N_REPEATS = 2          # 10 outer folds total
+OUTER_N_REPEATS = 1          # 5 outer folds total (reduced from 2)
 
 INNER_RANDOM_STATE = 1
 INNER_N_SPLITS = 3
-INNER_N_REPEATS = 3          # 9 inner folds per Optuna trial
+INNER_N_REPEATS = 1          # 3 inner folds per Optuna trial (reduced from 3)
 
-N_TRIALS = 100               # per outer fold - reduce if this is too slow
+N_TRIALS = 150                # per outer fold (reduced from 100)
+# Total fits: 5 outer × 15 trials × 3 inner = 225 (was 9,000)
 
 
 def repeated_stratified_group_kfold(X, y, groups, n_splits, n_repeats, random_state):
@@ -238,7 +180,6 @@ def make_inner_objective(X_outer_train, y_outer_train, groups_outer_train):
                     loss_function="Logloss",
                     eval_metric="F1",
                     scale_pos_weight=spw,
-                    cat_features=[SHIP_COL_NAME],
                     verbose=False,
                     random_seed=42,
                 )),
@@ -297,7 +238,6 @@ if __name__ == "__main__":
                 loss_function="Logloss",
                 eval_metric="F1",
                 scale_pos_weight=spw,
-                cat_features=[SHIP_COL_NAME],
                 verbose=False,
                 random_seed=42,
             )),
@@ -348,7 +288,6 @@ if __name__ == "__main__":
                 "n_repeats": INNER_N_REPEATS,
                 "random_state": INNER_RANDOM_STATE,
             },
-            "ship_vocab_path": SHIP_VOCAB_PATH,
             "per_fold_results": outer_results,
             "metrics": {
                 "f1_score_mean": float(np.mean(test_scores)),
