@@ -1,0 +1,46 @@
+{
+    "uniform_random": {
+        "target": "Legionella",
+        "metrics": {
+            "precision_mean": 0.2947707292707292,
+            "precision_std": 0.09554161879752242,
+            "recall_mean": 0.518,
+            "recall_std": 0.19615300150647708,
+            "f1_score_mean": 0.3714808622749799,
+            "f1_score_std": 0.12333478326616312,
+            "avg_test_positives": 4.8
+        },
+        "confusion_matrix": [
+            [
+                5.66,
+                5.94
+            ],
+            [
+                2.3,
+                2.5
+            ]
+        ]
+    },
+    "stratified_random": {
+        "target": "Legionella",
+        "metrics": {
+            "precision_mean": 0.29263492063492064,
+            "precision_std": 0.21592709348337083,
+            "recall_mean": 0.309,
+            "recall_std": 0.19562464057474968,
+            "f1_score_mean": 0.28995249195249195,
+            "f1_score_std": 0.18357972021589053,
+            "avg_test_positives": 4.8
+        },
+        "confusion_matrix": [
+            [
+                7.86,
+                3.74
+            ],
+            [
+                3.3,
+                1.5
+            ]
+        ]
+    }
+}

@@ -1,38 +1,94 @@
+"""
+Random baseline evaluation matching the other exploratory scripts.
+
+Uses the same data loading and split configuration as the model scripts,
+but evaluates two random baselines:
+  - Uniform Random: 50/50 coin flip
+  - Stratified Random: Predicts positive class with probability equal to
+    training set prevalence
+
+Ship handling: Ship is EXCLUDED from features. No grouping by ship -
+regular stratified splits are used (post-hoc analysis).
+
+Output: metrics_baselines.json
+"""
+
 import json
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-from sklearn.model_selection import StratifiedShuffleSplit
+from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score
 
 # ==========================================
 # 1. Load and Prepare Data
 # ==========================================
-csv_path = "../data_fast.csv"  # <-- update path
+csv_path = "../data_category.csv"
 df = pd.read_csv(csv_path)
 
-if "UBB/22" not in df.columns and "UB/22" in df.columns:
-    df.rename(columns={"UB/22": "UBB/22"}, inplace=True)
-
-drop_cols = ["Legionella", "UBB/37", "UBB/22", "Be", "Al", "Ag", "Pb", "Ni"]
-X = df.drop(columns=drop_cols, errors="ignore").apply(pd.to_numeric, errors="coerce")
-
 target = "Legionella"
+
+all_to_drop = [
+    "Legionella",
+    "UBB37",
+    "UBB22",
+    "Be",
+    "Al",
+    "Ag",
+    "Pb",
+    "Ni",
+    "Ship",
+]
+
+X = df.drop(columns=all_to_drop, errors="ignore").apply(pd.to_numeric, errors="coerce")
+
 y_raw = pd.to_numeric(df[target], errors="coerce")
 y = (y_raw > 0).astype(int)
 
-data = pd.concat([X, y], axis=1).dropna()
-X_clean = data[X.columns].values
+# Combine X, y, and Ship for filtering
+data = pd.concat([X, y.rename(target), df["Ship"]], axis=1).dropna()
+
+# Filter out ships with fewer than MIN_SAMPLES_PER_SHIP samples
+MIN_SAMPLES_PER_SHIP = 3
+ship_counts = data["Ship"].value_counts()
+valid_ships = ship_counts[ship_counts >= MIN_SAMPLES_PER_SHIP].index
+data = data[data["Ship"].isin(valid_ships)].copy()
+
+print(f"Filtered to ships with ≥{MIN_SAMPLES_PER_SHIP} samples: "
+      f"{data['Ship'].nunique()} ships, {len(data)} samples")
+
+X_clean = data[list(X.columns)].values
 y_clean = data[target].values
+feature_names = list(X.columns)
+
+print(
+    f"Clean dataset: {X_clean.shape[0]} samples, {X_clean.shape[1]} features "
+    f"(ship EXCLUDED), {y_clean.sum()} positives "
+    f"({100 * y_clean.mean():.1f}%)"
+)
 
 # ==========================================
 # 2. Repeated Split Configuration
 # ==========================================
-n_splits = 50
-test_size = 0.25
-sss = StratifiedShuffleSplit(n_splits=n_splits, test_size=test_size, random_state=42)
+N_SPLITS = 5
+N_REPEATS = 10  # 50 total splits
+EVAL_RANDOM_STATE = 42
+
+def repeated_stratified_kfold(X, y, n_splits, n_repeats, random_state):
+    """Emulates RepeatedStratifiedKFold by re-running with different random states."""
+    for repeat in range(n_repeats):
+        splitter = StratifiedKFold(
+            n_splits=n_splits, shuffle=True, random_state=random_state + repeat
+        )
+        for train_idx, test_idx in splitter.split(X, y):
+            yield train_idx, test_idx
+
+splits = list(repeated_stratified_kfold(
+    X_clean, y_clean,
+    n_splits=N_SPLITS, n_repeats=N_REPEATS, random_state=EVAL_RANDOM_STATE
+))
 
 # Metrics Accumulators
 # Baseline A: Uniform Random (50/50 Coin Flip)
@@ -49,35 +105,37 @@ stratified_f1 = []
 
 total_positives = 0
 
-print("Evaluating Random Baselines across 50 splits...")
-for train_idx, test_idx in sss.split(X_clean, y_clean):
+print(f"Evaluating Random Baselines across {len(splits)} splits (repeated StratifiedKFold, "
+      f"n_splits={N_SPLITS}, n_repeats={N_REPEATS}, random_state={EVAL_RANDOM_STATE})...")
+for train_idx, test_idx in splits:
     y_train, y_test = y_clean[train_idx], y_clean[test_idx]
     test_len = len(y_test)
     total_positives += y_test.sum()
-    
+
     # --- Baseline A: Uniform Random Guessing (50% chance of 1, 50% chance of 0) ---
     y_pred_uniform = np.random.default_rng().choice([0, 1], size=test_len, p=[0.5, 0.5])
-    
+
     uniform_cm += confusion_matrix(y_test, y_pred_uniform)
     uniform_precision.append(precision_score(y_test, y_pred_uniform, zero_division=0))
     uniform_recall.append(recall_score(y_test, y_pred_uniform, zero_division=0))
     uniform_f1.append(f1_score(y_test, y_pred_uniform, zero_division=0))
-    
+
     # --- Baseline B: Stratified Random Guessing (Proportion matches training data) ---
-    p_pos_train = y_train.mean() 
+    p_pos_train = y_train.mean()
     p_neg_train = 1.0 - p_pos_train
-    
+
     y_pred_stratified = np.random.default_rng().choice([0, 1], size=test_len, p=[p_neg_train, p_pos_train])
-    
+
     stratified_cm += confusion_matrix(y_test, y_pred_stratified)
     stratified_precision.append(precision_score(y_test, y_pred_stratified, zero_division=0))
     stratified_recall.append(recall_score(y_test, y_pred_stratified, zero_division=0))
     stratified_f1.append(f1_score(y_test, y_pred_stratified, zero_division=0))
 
 # Average calculations
-avg_positives = total_positives / n_splits
-uniform_cm_avg = uniform_cm / n_splits
-stratified_cm_avg = stratified_cm / n_splits
+n_splits_actual = len(splits)
+avg_positives = total_positives / n_splits_actual
+uniform_cm_avg = uniform_cm / n_splits_actual
+stratified_cm_avg = stratified_cm / n_splits_actual
 
 # Calculate Mean and Std Dev parameters for Baseline A
 u_prec_mean, u_prec_std = np.mean(uniform_precision), np.std(uniform_precision)

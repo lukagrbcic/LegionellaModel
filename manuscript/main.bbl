@@ -1,0 +1,15 @@
+\begin{thebibliography}{1}
+
+\bibitem{pedregosa2011scikit}
+{\sc Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B.,
+  Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., et~al.}
+\newblock Scikit-learn: Machine learning in python.
+\newblock {\em the Journal of machine Learning research 12\/} (2011),
+  2825--2830.
+
+\bibitem{prokhorenkova2018catboost}
+{\sc Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A.~V., and Gulin, A.}
+\newblock Catboost: unbiased boosting with categorical features.
+\newblock {\em Advances in neural information processing systems 31\/} (2018).
+
+\end{thebibliography}

@@ -1,0 +1,60 @@
+{
+    "catboost": {
+        "target": "Legionella",
+        "stage": "evaluation",
+        "best_params": {
+            "iterations": 300,
+            "learning_rate": 0.0025600679836395965,
+            "depth": 6,
+            "l2_leaf_reg": 3.9666331287342578,
+            "random_strength": 0.0002122727696191859,
+            "bagging_temperature": 0.42235553102026363
+        },
+        "eval_cv": {
+            "scheme": "Repeated StratifiedKFold",
+            "n_splits": 5,
+            "n_repeats": 10,
+            "random_state": 99
+        },
+        "metrics": {
+            "precision_mean": 0.6439285714285715,
+            "precision_std": 0.20469891442221588,
+            "recall_mean": 0.6250000000000001,
+            "recall_std": 0.23221757039466243,
+            "f1_score_mean": 0.6162256632256633,
+            "f1_score_std": 0.19282088692350224,
+            "avg_test_positives": 4.8
+        },
+        "confusion_matrix": [
+            [
+                9.82,
+                1.78
+            ],
+            [
+                1.78,
+                3.02
+            ]
+        ],
+        "feature_importances": {
+            "eV": 24.49996230249947,
+            "Cr": 23.859565649663868,
+            "Boja": 14.229824526697477,
+            "NO3": 8.14348185649879,
+            "Cu": 5.34138357174481,
+            "Tv": 5.211690265012241,
+            "Kloridi": 4.4286022083525705,
+            "KMnO4": 4.349479456498122,
+            "Mutnoca": 2.4322869478886733,
+            "Zn": 2.022110913320206,
+            "Temp_mjerenja": 1.7222591061537629,
+            "Ba": 1.522355655003181,
+            "pH": 0.8844995697836832,
+            "Se": 0.5551317734541247,
+            "Cd": 0.4817163896509824,
+            "Fe": 0.3156498077780362,
+            "Mn": 0.0,
+            "As": 0.0,
+            "V": 0.0
+        }
+    }
+}

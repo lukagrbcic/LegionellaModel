@@ -2,17 +2,10 @@
 Script 2 of 2: Final model evaluation using nested CV hyperparameters.
 
 Loads hyperparameters from nested_cv_results_catboost.json (produced by
-catboost_optuna.py) and evaluates using StratifiedShuffleSplit.
+catboost_optuna.py) and evaluates using repeated StratifiedKFold.
 
-IMPORTANT: The nested CV produces different best_params per outer fold.
-This script uses the first fold's params for evaluation. For production,
-consider running a final Optuna search on the full dataset using the
-same procedure, and report the nested-CV score as the generalization
-estimate for "a model tuned this way".
-
-Ship handling: Ship is EXCLUDED from features (used only for grouping in
-the nested CV). This prevents leakage where ships in test folds never
-appear in training.
+Ship handling: Ship is EXCLUDED from features. No grouping by ship -
+regular stratified splits are used (post-hoc analysis).
 
 Output: metrics_catboost.json
 """
@@ -23,41 +16,44 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from sklearn.model_selection import StratifiedShuffleSplit
+from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from catboost import CatBoostClassifier
 
 # ==============================================================================
-# 1. LOAD DATA (same features as optuna_codes/catboost_optuna.py)
+# 1. LOAD DATA
 # ==============================================================================
 csv_path = "../data_category.csv"
 df = pd.read_csv(csv_path)
 
-if "UBB/22" not in df.columns and "UB/22" in df.columns:
-    df.rename(columns={"UB/22": "UBB/22"}, inplace=True)
-
 target = "Legionella"
-ship_col = "Ship"
-all_to_drop = ["Legionella", "UBB/37", "UBB/22", "Be", "Al", "Ag", "Pb", "Ni", "Ship"]
+all_to_drop = ["Legionella", "UBB37", "UBB22", "Be", "Al", "Ag", "Pb", "Ni", "Ship"]
 
 X = df.drop(columns=all_to_drop, errors="ignore").apply(pd.to_numeric, errors="coerce")
 y_raw = pd.to_numeric(df[target], errors="coerce")
 y = (y_raw > 0).astype(int)
 
-data = pd.concat([X, y.rename(target), df[ship_col]], axis=1).dropna()
+# Combine X, y, and Ship for filtering
+data = pd.concat([X, y.rename(target), df["Ship"]], axis=1).dropna()
 
-# Ship used ONLY for grouping, NOT as a feature (matches nested CV)
+# Filter out ships with fewer than MIN_SAMPLES_PER_SHIP samples
+MIN_SAMPLES_PER_SHIP = 3
+ship_counts = data["Ship"].value_counts()
+valid_ships = ship_counts[ship_counts >= MIN_SAMPLES_PER_SHIP].index
+data = data[data["Ship"].isin(valid_ships)].copy()
+
+print(f"Filtered to ships with ≥{MIN_SAMPLES_PER_SHIP} samples: "
+      f"{data['Ship'].nunique()} ships, {len(data)} samples")
+
 X_clean = data[list(X.columns)].values
 y_clean = data[target].values
-groups_clean = data[ship_col].values
 feature_names = list(X.columns)
 
 print(f"Clean dataset: {X_clean.shape[0]} samples, {X_clean.shape[1]} features "
-      f"(ship EXCLUDED from features), {y_clean.sum()} positives "
-      f"({100 * y_clean.mean():.1f}%), "
-      f"{len(set(groups_clean))} distinct ships")
+      f"(ship EXCLUDED), {y_clean.sum()} positives "
+      f"({100 * y_clean.mean():.1f}%)")
 
 # ==============================================================================
 # 2. LOAD HYPERPARAMETERS FROM NESTED CV RESULTS
@@ -65,29 +61,42 @@ print(f"Clean dataset: {X_clean.shape[0]} samples, {X_clean.shape[1]} features "
 with open("../optuna_codes/nested_cv_results_catboost.json", "r") as f:
     nested_results = json.load(f)
 
-# Use first fold's best params (each fold has different params in nested CV)
+# Use first fold's best params
 best_params = nested_results["catboost"]["per_fold_results"][0]["best_params"]
 print("Loaded hyperparameters from nested CV (fold 1):")
 for k, v in sorted(best_params.items()):
     print(f"  -> {k}: {v}")
 
 # ==============================================================================
-# 3. EVALUATION CONFIG
+# 3. EVALUATION CONFIG - Repeated StratifiedKFold
 # ==============================================================================
 EVAL_RANDOM_STATE = 99
-N_SPLITS = 50
-TEST_SIZE = 0.25
+N_SPLITS = 5
+N_REPEATS = 10  # 50 total splits
 
-sss = StratifiedShuffleSplit(n_splits=N_SPLITS, test_size=TEST_SIZE, random_state=EVAL_RANDOM_STATE)
+def repeated_stratified_kfold(X, y, n_splits, n_repeats, random_state):
+    """Emulates RepeatedStratifiedKFold by re-running with different random states."""
+    for repeat in range(n_repeats):
+        splitter = StratifiedKFold(
+            n_splits=n_splits, shuffle=True, random_state=random_state + repeat
+        )
+        for train_idx, test_idx in splitter.split(X, y):
+            yield train_idx, test_idx
+
+splits = list(repeated_stratified_kfold(
+    X_clean, y_clean,
+    n_splits=N_SPLITS, n_repeats=N_REPEATS, random_state=EVAL_RANDOM_STATE
+))
 
 precision_scores, recall_scores, f1_scores = [], [], []
 cm_total = np.zeros((2, 2), dtype=float)
 importance_accumulator = np.zeros(len(feature_names))
 total_positives_test = 0
 
-print(f"\nRunning {N_SPLITS} evaluation splits (random_state={EVAL_RANDOM_STATE})...")
+print(f"\nRunning {len(splits)} evaluation splits (repeated StratifiedKFold, "
+      f"n_splits={N_SPLITS}, n_repeats={N_REPEATS}, random_state={EVAL_RANDOM_STATE})...")
 
-for train_idx, test_idx in sss.split(X_clean, y_clean):
+for train_idx, test_idx in splits:
     X_train, X_test = X_clean[train_idx], X_clean[test_idx]
     y_train, y_test = y_clean[train_idx], y_clean[test_idx]
 
@@ -120,12 +129,13 @@ for train_idx, test_idx in sss.split(X_clean, y_clean):
 # ==============================================================================
 # 4. AGGREGATE + REPORT
 # ==============================================================================
+n_splits_actual = len(splits)
 precision_avg, precision_std = np.mean(precision_scores), np.std(precision_scores)
 recall_avg, recall_std = np.mean(recall_scores), np.std(recall_scores)
 f1_avg, f1_std = np.mean(f1_scores), np.std(f1_scores)
-avg_importances = importance_accumulator / N_SPLITS
-cm_avg = cm_total / N_SPLITS
-avg_positives_test = total_positives_test / N_SPLITS
+avg_importances = importance_accumulator / n_splits_actual
+cm_avg = cm_total / n_splits_actual
+avg_positives_test = total_positives_test / n_splits_actual
 
 print("\n" + "=" * 50)
 print(f" STATISTICAL EVALUATION SUMMARY: {target}")
@@ -166,9 +176,9 @@ output = {
         "stage": "evaluation",
         "best_params": best_params,
         "eval_cv": {
-            "scheme": "StratifiedShuffleSplit",
+            "scheme": "Repeated StratifiedKFold",
             "n_splits": N_SPLITS,
-            "test_size": TEST_SIZE,
+            "n_repeats": N_REPEATS,
             "random_state": EVAL_RANDOM_STATE,
         },
         "metrics": {

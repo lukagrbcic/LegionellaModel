@@ -1,0 +1,966 @@
+{
+    "meta": {
+        "n": 91,
+        "positives": 28,
+        "cv": "LOSO",
+        "threshold": 0.5
+    },
+    "ship_scorecard": [
+        {
+            "ship": "MT Vladimir Nazor",
+            "n": 13,
+            "pos": 7,
+            "obs_rate": 0.538,
+            "pred_lr": 0.551,
+            "lr_pos_pctile": 75.2,
+            "lr_neg_pctile": 46.3,
+            "pred_svc": 0.464,
+            "svc_pos_pctile": 79.7,
+            "svc_neg_pctile": 47.6,
+            "pred_catboost": 0.343,
+            "catboost_pos_pctile": 64.4,
+            "catboost_neg_pctile": 34.6,
+            "class": "correct-high",
+            "abs_gap_lr": 0.013
+        },
+        {
+            "ship": "MT Bol",
+            "n": 11,
+            "pos": 3,
+            "obs_rate": 0.273,
+            "pred_lr": 0.143,
+            "lr_pos_pctile": 37.8,
+            "lr_neg_pctile": 24.2,
+            "pred_svc": 0.177,
+            "svc_pos_pctile": 20.0,
+            "svc_neg_pctile": 33.5,
+            "pred_catboost": 0.09,
+            "catboost_pos_pctile": 39.3,
+            "catboost_neg_pctile": 32.5,
+            "class": "correct-low",
+            "abs_gap_lr": 0.13
+        },
+        {
+            "ship": "MT Lo\u0161inj",
+            "n": 10,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.32,
+            "lr_pos_pctile": NaN,
+            "lr_neg_pctile": 45.6,
+            "pred_svc": 0.246,
+            "svc_pos_pctile": NaN,
+            "svc_neg_pctile": 39.2,
+            "pred_catboost": 0.195,
+            "catboost_pos_pctile": NaN,
+            "catboost_neg_pctile": 47.8,
+            "class": "correct-low",
+            "abs_gap_lr": 0.32
+        },
+        {
+            "ship": "MT Ugljan",
+            "n": 9,
+            "pos": 1,
+            "obs_rate": 0.111,
+            "pred_lr": 0.276,
+            "lr_pos_pctile": 66.7,
+            "lr_neg_pctile": 37.5,
+            "pred_svc": 0.158,
+            "svc_pos_pctile": 40.0,
+            "svc_neg_pctile": 24.9,
+            "pred_catboost": 0.095,
+            "catboost_pos_pctile": 5.6,
+            "catboost_neg_pctile": 39.0,
+            "class": "correct-low",
+            "abs_gap_lr": 0.165
+        },
+        {
+            "ship": "MT Lastovo",
+            "n": 7,
+            "pos": 5,
+            "obs_rate": 0.714,
+            "pred_lr": 0.524,
+            "lr_pos_pctile": 72.4,
+            "lr_neg_pctile": 25.6,
+            "pred_svc": 0.363,
+            "svc_pos_pctile": 68.4,
+            "svc_neg_pctile": 13.9,
+            "pred_catboost": 0.398,
+            "catboost_pos_pctile": 63.6,
+            "catboost_neg_pctile": 7.2,
+            "class": "correct-high",
+            "abs_gap_lr": 0.19
+        },
+        {
+            "ship": "MT Mate Balota",
+            "n": 7,
+            "pos": 1,
+            "obs_rate": 0.143,
+            "pred_lr": 0.388,
+            "lr_pos_pctile": 86.7,
+            "lr_neg_pctile": 40.9,
+            "pred_svc": 0.364,
+            "svc_pos_pctile": 100.0,
+            "svc_neg_pctile": 41.1,
+            "pred_catboost": 0.257,
+            "catboost_pos_pctile": 100.0,
+            "catboost_neg_pctile": 43.7,
+            "class": "correct-low",
+            "abs_gap_lr": 0.245
+        },
+        {
+            "ship": "MT Jadran",
+            "n": 7,
+            "pos": 2,
+            "obs_rate": 0.286,
+            "pred_lr": 0.433,
+            "lr_pos_pctile": 72.8,
+            "lr_neg_pctile": 36.0,
+            "pred_svc": 0.468,
+            "svc_pos_pctile": 92.8,
+            "svc_neg_pctile": 47.6,
+            "pred_catboost": 0.435,
+            "catboost_pos_pctile": 70.0,
+            "catboost_neg_pctile": 44.7,
+            "class": "correct-low",
+            "abs_gap_lr": 0.147
+        },
+        {
+            "ship": "MT Bartol Ka\u0161i\u0107",
+            "n": 6,
+            "pos": 1,
+            "obs_rate": 0.167,
+            "pred_lr": 0.725,
+            "lr_pos_pctile": 90.0,
+            "lr_neg_pctile": 70.9,
+            "pred_svc": 0.439,
+            "svc_pos_pctile": 81.1,
+            "svc_neg_pctile": 65.6,
+            "pred_catboost": 0.392,
+            "catboost_pos_pctile": 98.9,
+            "catboost_neg_pctile": 54.0,
+            "class": "FALSE-ALARM",
+            "abs_gap_lr": 0.558
+        },
+        {
+            "ship": "MT Supetar",
+            "n": 3,
+            "pos": 3,
+            "obs_rate": 1.0,
+            "pred_lr": 0.509,
+            "lr_pos_pctile": 60.7,
+            "lr_neg_pctile": NaN,
+            "pred_svc": 0.511,
+            "svc_pos_pctile": 77.4,
+            "svc_neg_pctile": NaN,
+            "pred_catboost": 0.582,
+            "catboost_pos_pctile": 75.2,
+            "catboost_neg_pctile": NaN,
+            "class": "correct-high",
+            "abs_gap_lr": 0.491
+        },
+        {
+            "ship": "MT Krk",
+            "n": 3,
+            "pos": 1,
+            "obs_rate": 0.333,
+            "pred_lr": 0.508,
+            "lr_pos_pctile": 72.2,
+            "lr_neg_pctile": 52.2,
+            "pred_svc": 0.485,
+            "svc_pos_pctile": 75.6,
+            "svc_neg_pctile": 71.7,
+            "pred_catboost": 0.505,
+            "catboost_pos_pctile": 87.8,
+            "catboost_neg_pctile": 60.6,
+            "class": "FALSE-ALARM",
+            "abs_gap_lr": 0.175
+        },
+        {
+            "ship": "MT Sis",
+            "n": 3,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.619,
+            "lr_pos_pctile": NaN,
+            "lr_neg_pctile": 69.6,
+            "pred_svc": 0.265,
+            "svc_pos_pctile": NaN,
+            "svc_neg_pctile": 45.6,
+            "pred_catboost": 0.522,
+            "catboost_pos_pctile": NaN,
+            "catboost_neg_pctile": 73.7,
+            "class": "FALSE-ALARM",
+            "abs_gap_lr": 0.619
+        },
+        {
+            "ship": "MT Marjan",
+            "n": 3,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.002,
+            "lr_pos_pctile": NaN,
+            "lr_neg_pctile": 5.9,
+            "pred_svc": 0.072,
+            "svc_pos_pctile": NaN,
+            "svc_neg_pctile": 4.4,
+            "pred_catboost": 0.003,
+            "catboost_pos_pctile": NaN,
+            "catboost_neg_pctile": 1.1,
+            "class": "correct-low",
+            "abs_gap_lr": 0.002
+        },
+        {
+            "ship": "MT Biokovo",
+            "n": 2,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.676,
+            "lr_pos_pctile": NaN,
+            "lr_neg_pctile": 72.8,
+            "pred_svc": 0.524,
+            "svc_pos_pctile": NaN,
+            "svc_neg_pctile": 77.8,
+            "pred_catboost": 0.583,
+            "catboost_pos_pctile": NaN,
+            "catboost_neg_pctile": 76.7,
+            "class": "FALSE-ALARM",
+            "abs_gap_lr": 0.676
+        },
+        {
+            "ship": "MT Juraj Dalmatinac",
+            "n": 2,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.031,
+            "lr_pos_pctile": NaN,
+            "lr_neg_pctile": 11.7,
+            "pred_svc": 0.264,
+            "svc_pos_pctile": NaN,
+            "svc_neg_pctile": 45.6,
+            "pred_catboost": 0.182,
+            "catboost_pos_pctile": NaN,
+            "catboost_neg_pctile": 51.7,
+            "class": "correct-low",
+            "abs_gap_lr": 0.031
+        },
+        {
+            "ship": "MT Ilovik",
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.634,
+            "lr_pos_pctile": 67.8,
+            "lr_neg_pctile": NaN,
+            "pred_svc": 0.299,
+            "svc_pos_pctile": 52.2,
+            "svc_neg_pctile": NaN,
+            "pred_catboost": 0.262,
+            "catboost_pos_pctile": 67.8,
+            "catboost_neg_pctile": NaN,
+            "class": "correct-high",
+            "abs_gap_lr": 0.366
+        },
+        {
+            "ship": "MT Kornati",
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.99,
+            "lr_pos_pctile": 98.9,
+            "lr_neg_pctile": NaN,
+            "pred_svc": 0.443,
+            "svc_pos_pctile": 70.0,
+            "svc_neg_pctile": NaN,
+            "pred_catboost": 0.592,
+            "catboost_pos_pctile": 76.7,
+            "catboost_neg_pctile": NaN,
+            "class": "correct-high",
+            "abs_gap_lr": 0.01
+        },
+        {
+            "ship": "MT Bra\u010d",
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.415,
+            "lr_pos_pctile": 55.6,
+            "lr_neg_pctile": NaN,
+            "pred_svc": 0.642,
+            "svc_pos_pctile": 91.1,
+            "svc_neg_pctile": NaN,
+            "pred_catboost": 0.947,
+            "catboost_pos_pctile": 90.0,
+            "catboost_neg_pctile": NaN,
+            "class": "MISSED",
+            "abs_gap_lr": 0.585
+        },
+        {
+            "ship": "MT Brestova",
+            "n": 1,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.123,
+            "lr_pos_pctile": NaN,
+            "lr_neg_pctile": 27.8,
+            "pred_svc": 0.309,
+            "svc_pos_pctile": NaN,
+            "svc_neg_pctile": 53.3,
+            "pred_catboost": 0.682,
+            "catboost_pos_pctile": NaN,
+            "catboost_neg_pctile": 80.0,
+            "class": "correct-low",
+            "abs_gap_lr": 0.123
+        },
+        {
+            "ship": "MT Tijat",
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.974,
+            "lr_pos_pctile": 96.7,
+            "lr_neg_pctile": NaN,
+            "pred_svc": 0.602,
+            "svc_pos_pctile": 84.4,
+            "svc_neg_pctile": NaN,
+            "pred_catboost": 0.188,
+            "catboost_pos_pctile": 61.1,
+            "catboost_neg_pctile": NaN,
+            "class": "correct-high",
+            "abs_gap_lr": 0.026
+        }
+    ],
+    "ship_level_ranking": {
+        "lr": {
+            "spearman": 0.529,
+            "ship_auc": 0.74
+        },
+        "svc": {
+            "spearman": 0.575,
+            "ship_auc": 0.74
+        },
+        "catboost": {
+            "spearman": 0.253,
+            "ship_auc": 0.61
+        }
+    },
+    "random_baselines": {
+        "uniform": {
+            "pooled_f1": [
+                0.3761,
+                0.0604
+            ],
+            "pooled_auc": [
+                0.4955,
+                0.0646
+            ],
+            "ship_spearman": [
+                -0.0117,
+                0.2567
+            ],
+            "ship_auc": [
+                0.494,
+                0.1101
+            ]
+        },
+        "stratified": {
+            "pooled_f1": [
+                0.2894,
+                0.0793
+            ],
+            "pooled_auc": [
+                0.4881,
+                0.0539
+            ],
+            "ship_spearman": [
+                -0.1404,
+                0.2531
+            ],
+            "ship_auc": [
+                0.4456,
+                0.1079
+            ]
+        },
+        "n_repeats": 500
+    },
+    "size_vs_error_spearman": -0.041,
+    "model_agreement": {
+        "lr_vs_svc": 0.582,
+        "lr_vs_catboost": 0.404,
+        "svc_vs_catboost": 0.644
+    },
+    "lr_coefficients": {
+        "Tv": -0.0044,
+        "Boja": 0.5809,
+        "Mutnoca": 0.1337,
+        "pH": -0.4309,
+        "eV": -1.2788,
+        "Temp_mjerenja": 0.0305,
+        "KMnO4": 0.0529,
+        "Kloridi": 0.8039,
+        "NO3": -1.528,
+        "Cr": 1.1064,
+        "Mn": -0.438,
+        "Fe": -0.6177,
+        "As": -1.1437,
+        "Cd": 0.6506,
+        "Cu": -0.551,
+        "Zn": 0.9807,
+        "Se": 0.1277,
+        "V": -0.3632,
+        "Ba": -0.1831
+    },
+    "ship_cards": {
+        "MT Bartol Ka\u0161i\u0107": {
+            "n": 6,
+            "pos": 1,
+            "obs_rate": 0.16666666666666666,
+            "pred_lr": 0.7247265342876524,
+            "class": "FALSE-ALARM",
+            "push_up": {
+                "Cd": 1.303,
+                "Boja": 0.511,
+                "Kloridi": 0.348
+            },
+            "push_down": {
+                "Mn": -0.803,
+                "NO3": -0.945,
+                "Fe": -0.986
+            },
+            "feature_values": {
+                "NO3": 2.54,
+                "eV": 407.3333,
+                "As": 0.1743,
+                "Cr": 0.5082,
+                "Zn": 102.2235,
+                "Kloridi": 21.8667,
+                "Cd": 0.0555,
+                "Fe": 28.5782,
+                "Boja": 5.5,
+                "Cu": 6.3122
+            }
+        },
+        "MT Biokovo": {
+            "n": 2,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.6763305611900317,
+            "class": "FALSE-ALARM",
+            "push_up": {
+                "Cr": 2.016,
+                "eV": 0.554,
+                "Kloridi": 0.318
+            },
+            "push_down": {
+                "Cu": -0.342,
+                "V": -0.56,
+                "As": -0.577
+            },
+            "feature_values": {
+                "NO3": 2.1,
+                "eV": 335.0,
+                "As": 0.29,
+                "Cr": 1.415,
+                "Zn": 10.0,
+                "Kloridi": 21.3,
+                "Cd": 0.0,
+                "Fe": 8.0,
+                "Boja": 3.0,
+                "Cu": 9.0
+            }
+        },
+        "MT Bol": {
+            "n": 11,
+            "pos": 3,
+            "obs_rate": 0.2727272727272727,
+            "pred_lr": 0.14327302212371493,
+            "class": "correct-low",
+            "push_up": {
+                "Kloridi": 1.093,
+                "NO3": 0.983,
+                "Cu": 0.536
+            },
+            "push_down": {
+                "V": -0.452,
+                "Cr": -0.864,
+                "As": -1.469
+            },
+            "feature_values": {
+                "NO3": 1.4082,
+                "eV": 339.3636,
+                "As": 0.5244,
+                "Cr": 0.1318,
+                "Zn": 68.9908,
+                "Kloridi": 36.3818,
+                "Cd": 0.0,
+                "Fe": 0.9197,
+                "Boja": 0.4545,
+                "Cu": 1.7119
+            }
+        },
+        "MT Bra\u010d": {
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.4147484815496512,
+            "class": "MISSED",
+            "push_up": {
+                "NO3": 1.542,
+                "eV": 0.713,
+                "As": 0.526
+            },
+            "push_down": {
+                "Boja": -0.354,
+                "Kloridi": -0.519,
+                "Cu": -0.825
+            },
+            "feature_values": {
+                "NO3": 1.08,
+                "eV": 322.0,
+                "As": 0.0,
+                "Cr": 0.66,
+                "Zn": 44.0,
+                "Kloridi": 5.0,
+                "Cd": 0.0,
+                "Fe": 0.0,
+                "Boja": 0.0,
+                "Cu": 13.0
+            }
+        },
+        "MT Brestova": {
+            "n": 1,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.12280616061752063,
+            "class": "correct-low",
+            "push_up": {
+                "eV": 1.129,
+                "Cr": 1.084,
+                "Cu": 0.381
+            },
+            "push_down": {
+                "Boja": -0.354,
+                "As": -1.376,
+                "NO3": -2.767
+            },
+            "feature_values": {
+                "NO3": 3.61,
+                "eV": 288.0,
+                "As": 0.5,
+                "Cr": 1.0,
+                "Zn": 0.0,
+                "Kloridi": 21.4,
+                "Cd": 0.0,
+                "Fe": 0.0,
+                "Boja": 0.0,
+                "Cu": 3.0
+            }
+        },
+        "MT Ilovik": {
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.6335712201523824,
+            "class": "correct-high",
+            "push_up": {
+                "NO3": 2.785,
+                "Kloridi": 2.23,
+                "eV": 0.505
+            },
+            "push_down": {
+                "Cd": -0.333,
+                "Ba": -0.551,
+                "As": -3.126
+            },
+            "feature_values": {
+                "NO3": 0.35,
+                "eV": 339.0,
+                "As": 0.96,
+                "Cr": 0.44,
+                "Zn": 87.0,
+                "Kloridi": 58.5,
+                "Cd": 0.0,
+                "Fe": 0.0,
+                "Boja": 5.0,
+                "Cu": 2.0
+            }
+        },
+        "MT Jadran": {
+            "n": 7,
+            "pos": 2,
+            "obs_rate": 0.2857142857142857,
+            "pred_lr": 0.43265395439076604,
+            "class": "correct-low",
+            "push_up": {
+                "Cr": 0.693,
+                "As": 0.526,
+                "pH": 0.499
+            },
+            "push_down": {
+                "NO3": -0.57,
+                "Cu": -0.872,
+                "eV": -1.221
+            },
+            "feature_values": {
+                "NO3": 2.32,
+                "eV": 479.8571,
+                "As": 0.0,
+                "Cr": 0.8257,
+                "Zn": 6.1706,
+                "Kloridi": 11.1857,
+                "Cd": 0.0,
+                "Fe": 5.2786,
+                "Boja": 2.8571,
+                "Cu": 13.3909
+            }
+        },
+        "MT Juraj Dalmatinac": {
+            "n": 2,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.03140382467960813,
+            "class": "correct-low",
+            "push_up": {
+                "Cr": 0.658,
+                "Kloridi": 0.455,
+                "pH": 0.441
+            },
+            "push_down": {
+                "V": -0.631,
+                "eV": -0.923,
+                "As": -1.757
+            },
+            "feature_values": {
+                "NO3": 2.23,
+                "eV": 455.5,
+                "As": 0.6,
+                "Cr": 0.81,
+                "Zn": 5.0,
+                "Kloridi": 23.95,
+                "Cd": 0.0,
+                "Fe": 0.0,
+                "Boja": 4.5,
+                "Cu": 9.0
+            }
+        },
+        "MT Kornati": {
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.9903068252410219,
+            "class": "correct-high",
+            "push_up": {
+                "NO3": 2.836,
+                "Kloridi": 2.266,
+                "Cr": 1.219
+            },
+            "push_down": {
+                "Zn": -0.3,
+                "Boja": -0.354,
+                "As": -1.757
+            },
+            "feature_values": {
+                "NO3": 0.32,
+                "eV": 334.0,
+                "As": 0.6,
+                "Cr": 1.06,
+                "Zn": 4.0,
+                "Kloridi": 59.2,
+                "Cd": 0.02,
+                "Fe": 0.0,
+                "Boja": 0.0,
+                "Cu": 2.0
+            }
+        },
+        "MT Krk": {
+            "n": 3,
+            "pos": 1,
+            "obs_rate": 0.3333333333333333,
+            "pred_lr": 0.5076460353789051,
+            "class": "FALSE-ALARM",
+            "push_up": {
+                "As": 0.526,
+                "eV": 0.488,
+                "Cr": 0.478
+            },
+            "push_down": {
+                "pH": -0.229,
+                "Kloridi": -0.31,
+                "NO3": -1.632
+            },
+            "feature_values": {
+                "NO3": 2.9433,
+                "eV": 340.3333,
+                "As": 0.0,
+                "Cr": 0.73,
+                "Zn": 36.0,
+                "Kloridi": 9.0667,
+                "Cd": 0.0167,
+                "Fe": 0.0,
+                "Boja": 3.3333,
+                "Cu": 5.3333
+            }
+        },
+        "MT Lastovo": {
+            "n": 7,
+            "pos": 5,
+            "obs_rate": 0.7142857142857143,
+            "pred_lr": 0.5242212819205441,
+            "class": "correct-high",
+            "push_up": {
+                "eV": 0.734,
+                "As": 0.526,
+                "Cr": 0.522
+            },
+            "push_down": {
+                "Fe": -0.124,
+                "Zn": -0.19,
+                "Kloridi": -0.272
+            },
+            "feature_values": {
+                "NO3": 1.9843,
+                "eV": 320.2857,
+                "As": 0.0,
+                "Cr": 0.7496,
+                "Zn": 31.6011,
+                "Kloridi": 9.8,
+                "Cd": 0.0214,
+                "Fe": 9.5314,
+                "Boja": 2.1429,
+                "Cu": 3.6037
+            }
+        },
+        "MT Lo\u0161inj": {
+            "n": 10,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.3196549633898575,
+            "class": "correct-low",
+            "push_up": {
+                "As": 0.526,
+                "Cu": 0.401,
+                "eV": 0.317
+            },
+            "push_down": {
+                "pH": -0.347,
+                "Kloridi": -0.449,
+                "Cr": -0.511
+            },
+            "feature_values": {
+                "NO3": 2.008,
+                "eV": 354.3,
+                "As": 0.0,
+                "Cr": 0.2894,
+                "Zn": 32.7398,
+                "Kloridi": 6.36,
+                "Cd": 0.0,
+                "Fe": 12.9396,
+                "Boja": 2.9,
+                "Cu": 2.8349
+            }
+        },
+        "MT Marjan": {
+            "n": 3,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.0018157630731530639,
+            "class": "correct-low",
+            "push_up": {
+                "Kloridi": 0.947,
+                "Fe": 0.307,
+                "pH": 0.2
+            },
+            "push_down": {
+                "eV": -0.986,
+                "V": -1.129,
+                "As": -1.92
+            },
+            "feature_values": {
+                "NO3": 2.4733,
+                "eV": 460.6667,
+                "As": 0.643,
+                "Cr": 0.32,
+                "Zn": 4.8767,
+                "Kloridi": 33.5333,
+                "Cd": 0.0,
+                "Fe": 0.0,
+                "Boja": 0.0,
+                "Cu": 11.0267
+            }
+        },
+        "MT Mate Balota": {
+            "n": 7,
+            "pos": 1,
+            "obs_rate": 0.14285714285714285,
+            "pred_lr": 0.3876341546745808,
+            "class": "correct-low",
+            "push_up": {
+                "As": 0.526,
+                "Cd": 0.21,
+                "Fe": 0.187
+            },
+            "push_down": {
+                "Cu": -0.313,
+                "eV": -0.418,
+                "NO3": -0.446
+            },
+            "feature_values": {
+                "NO3": 2.2471,
+                "eV": 414.2857,
+                "As": 0.0,
+                "Cr": 0.5731,
+                "Zn": 67.9541,
+                "Kloridi": 9.3143,
+                "Cd": 0.0184,
+                "Fe": 2.6477,
+                "Boja": 1.0,
+                "Cu": 8.7547
+            }
+        },
+        "MT Sis": {
+            "n": 3,
+            "pos": 0,
+            "obs_rate": 0.0,
+            "pred_lr": 0.618744313169124,
+            "class": "FALSE-ALARM",
+            "push_up": {
+                "NO3": 1.207,
+                "eV": 0.937,
+                "As": 0.526
+            },
+            "push_down": {
+                "Boja": -0.354,
+                "Kloridi": -0.521,
+                "Cr": -0.843
+            },
+            "feature_values": {
+                "NO3": 1.2767,
+                "eV": 303.6667,
+                "As": 0.0,
+                "Cr": 0.1413,
+                "Zn": 12.2067,
+                "Kloridi": 4.9667,
+                "Cd": 0.0,
+                "Fe": 0.0,
+                "Boja": 0.0,
+                "Cu": 5.2367
+            }
+        },
+        "MT Supetar": {
+            "n": 3,
+            "pos": 3,
+            "obs_rate": 1.0,
+            "pred_lr": 0.5086958374542127,
+            "class": "correct-high",
+            "push_up": {
+                "NO3": 0.798,
+                "eV": 0.729,
+                "As": 0.526
+            },
+            "push_down": {
+                "pH": -0.229,
+                "Zn": -0.294,
+                "Kloridi": -0.524
+            },
+            "feature_values": {
+                "NO3": 1.5167,
+                "eV": 320.6667,
+                "As": 0.0,
+                "Cr": 0.7333,
+                "Zn": 5.3333,
+                "Kloridi": 4.9,
+                "Cd": 0.0067,
+                "Fe": 0.0,
+                "Boja": 3.0,
+                "Cu": 5.6667
+            }
+        },
+        "MT Tijat": {
+            "n": 1,
+            "pos": 1,
+            "obs_rate": 1.0,
+            "pred_lr": 0.9738343945879764,
+            "class": "correct-high",
+            "push_up": {
+                "Cr": 3.329,
+                "NO3": 0.69,
+                "Cd": 0.551
+            },
+            "push_down": {
+                "Boja": -0.354,
+                "Kloridi": -0.483,
+                "Cu": -0.825
+            },
+            "feature_values": {
+                "NO3": 1.58,
+                "eV": 401.0,
+                "As": 0.0,
+                "Cr": 2.0,
+                "Zn": 153.0,
+                "Kloridi": 5.7,
+                "Cd": 0.03,
+                "Fe": 0.0,
+                "Boja": 0.0,
+                "Cu": 13.0
+            }
+        },
+        "MT Ugljan": {
+            "n": 9,
+            "pos": 1,
+            "obs_rate": 0.1111111111111111,
+            "pred_lr": 0.27562890998865286,
+            "class": "correct-low",
+            "push_up": {
+                "Zn": 1.327,
+                "As": 0.526,
+                "Cu": 0.344
+            },
+            "push_down": {
+                "Cr": -0.61,
+                "eV": -0.793,
+                "NO3": -1.045
+            },
+            "feature_values": {
+                "NO3": 2.5989,
+                "eV": 444.8889,
+                "As": 0.0,
+                "Cr": 0.2452,
+                "Zn": 414.971,
+                "Kloridi": 8.5889,
+                "Cd": 0.0,
+                "Fe": 5.1016,
+                "Boja": 0.0,
+                "Cu": 3.3068
+            }
+        },
+        "MT Vladimir Nazor": {
+            "n": 13,
+            "pos": 7,
+            "obs_rate": 0.5384615384615384,
+            "pred_lr": 0.550570248945059,
+            "class": "correct-high",
+            "push_up": {
+                "NO3": 0.711,
+                "As": 0.526,
+                "Cd": 0.34
+            },
+            "push_down": {
+                "Zn": -0.137,
+                "Cu": -0.322,
+                "Kloridi": -0.411
+            },
+            "feature_values": {
+                "NO3": 1.5677,
+                "eV": 371.6154,
+                "As": 0.0,
+                "Cr": 0.5398,
+                "Zn": 45.0654,
+                "Kloridi": 7.1,
+                "Cd": 0.0228,
+                "Fe": 9.4529,
+                "Boja": 4.3846,
+                "Cu": 8.8298
+            }
+        }
+    }
+}

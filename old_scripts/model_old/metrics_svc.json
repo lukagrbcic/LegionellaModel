@@ -1,0 +1,29 @@
+{
+    "svc": {
+        "target": "Legionella",
+        "best_params": {
+            "C": 1.8530540626788017,
+            "gamma": "scale",
+            "kernel": "rbf"
+        },
+        "metrics": {
+            "precision_mean": 0.7447301587301588,
+            "precision_std": 0.17848093015452207,
+            "recall_mean": 0.7439999999999999,
+            "recall_std": 0.21439216403590874,
+            "f1_score_mean": 0.7182067932067931,
+            "f1_score_std": 0.15372125788183053,
+            "avg_test_positives": 4.8
+        },
+        "confusion_matrix": [
+            [
+                10.12,
+                1.48
+            ],
+            [
+                1.2,
+                3.6
+            ]
+        ]
+    }
+}

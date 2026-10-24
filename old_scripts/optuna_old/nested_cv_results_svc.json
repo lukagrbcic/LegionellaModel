@@ -1,0 +1,84 @@
+{
+    "svc": {
+        "target": "Legionella",
+        "stage": "nested_cv",
+        "outer_cv": {
+            "scheme": "StratifiedGroupKFold (repeated, group=Ship)",
+            "n_splits": 5,
+            "n_repeats": 1,
+            "random_state": 99
+        },
+        "inner_cv": {
+            "scheme": "StratifiedGroupKFold (repeated, group=Ship)",
+            "n_splits": 3,
+            "n_repeats": 1,
+            "random_state": 1
+        },
+        "per_fold_results": [
+            {
+                "fold": 1,
+                "best_params": {
+                    "C": 1.8530540626788017,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_f1": 0.6960784313725491,
+                "outer_test_f1": 0.0,
+                "n_train": 79,
+                "n_test": 12
+            },
+            {
+                "fold": 2,
+                "best_params": {
+                    "C": 3.4542055630328745,
+                    "gamma": "auto",
+                    "kernel": "sigmoid"
+                },
+                "inner_cv_f1": 0.4783549783549783,
+                "outer_test_f1": 0.75,
+                "n_train": 75,
+                "n_test": 16
+            },
+            {
+                "fold": 3,
+                "best_params": {
+                    "C": 0.18533648775586217,
+                    "gamma": "auto",
+                    "kernel": "sigmoid"
+                },
+                "inner_cv_f1": 0.5727422003284072,
+                "outer_test_f1": 0.36363636363636365,
+                "n_train": 70,
+                "n_test": 21
+            },
+            {
+                "fold": 4,
+                "best_params": {
+                    "C": 0.22571289092845492,
+                    "gamma": "auto",
+                    "kernel": "linear"
+                },
+                "inner_cv_f1": 0.48917748917748916,
+                "outer_test_f1": 0.7,
+                "n_train": 60,
+                "n_test": 31
+            },
+            {
+                "fold": 5,
+                "best_params": {
+                    "C": 0.4684854192729437,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_f1": 0.5679012345679012,
+                "outer_test_f1": 0.3076923076923077,
+                "n_train": 80,
+                "n_test": 11
+            }
+        ],
+        "metrics": {
+            "f1_score_mean": 0.4242657342657343,
+            "f1_score_std": 0.27546284497604473
+        }
+    }
+}

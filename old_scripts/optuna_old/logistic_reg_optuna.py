@@ -44,17 +44,13 @@ logging.getLogger("optuna").setLevel(logging.WARNING)
 csv_path = "../data_category.csv"  # <-- update if needed
 df = pd.read_csv(csv_path)
 
-if "UBB/22" not in df.columns and "UB/22" in df.columns:
-    df.rename(columns={"UB/22": "UBB/22"}, inplace=True)
-
-
 target = "Legionella"
 ship_col = "Ship"
 
 all_to_drop = [
     "Legionella",
-    "UBB/37",
-    "UBB/22",
+    "UBB37",
+    "UBB22",
     "Be",
     "Al",
     "Ag",

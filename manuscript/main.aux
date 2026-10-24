@@ -1,0 +1,48 @@
+\relax 
+\citation{pedregosa2011scikit}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Data Pipeline and Experimental Setup}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Data Preprocessing and Binarization}{1}{}\protected@file@percent }
+\citation{pedregosa2011scikit}
+\citation{prokhorenkova2018catboost}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Hyperparameter Selection}{2}{}\protected@file@percent }
+\newlabel{sec:hyperparams}{{1.2}{2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Dataset and Imbalance Analysis}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}Evaluation Protocols}{2}{}\protected@file@percent }
+\newlabel{sec:eval-protocol}{{1.4}{2}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Classifiers}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Random Baselines}{3}{}\protected@file@percent }
+\citation{prokhorenkova2018catboost}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Logistic Regression (LR)}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Hyperparameters for Logistic Regression (library defaults except \texttt  {class\_weight}).}}{4}{}\protected@file@percent }
+\newlabel{tab:params_lr}{{1}{4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Support Vector Classifiers (SVC)}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Hyperparameters for the Support Vector Classifier (library defaults except \texttt  {probability} and \texttt  {class\_weight}).}}{4}{}\protected@file@percent }
+\newlabel{tab:params_svc}{{2}{4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}CatBoost}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Hyperparameters for CatBoost (library defaults except \texttt  {auto\_class\_weights}).}}{5}{}\protected@file@percent }
+\newlabel{tab:params_catboost}{{3}{5}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Evaluation Metrics}{5}{}\protected@file@percent }
+\newlabel{sec:metrics}{{3}{5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Precision}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Recall}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}F1-Score}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Area Under the ROC Curve (AUC)}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results and Discussion}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Protocol A vs.\ Protocol B: The Cost of Ignoring Ship Grouping}{6}{}\protected@file@percent }
+\newlabel{sec:results-main}{{4.1}{6}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Comparative performance under both evaluation protocols (pooled out-of-fold predictions, threshold $0.5$). Protocol A ignores ship grouping (repeated stratified $5$-fold $\times $ $10$); Protocol B is Leave-One-Ship-Out. AUC confidence intervals are sample-bootstrap (A) and ship-cluster-bootstrap (B).}}{7}{}\protected@file@percent }
+\newlabel{tab:performance_comparison}{{4}{7}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Protocol C: Well-Sampled Ships}{7}{}\protected@file@percent }
+\newlabel{sec:well-sampled}{{4.2}{7}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Protocol C, Variant 1: models trained on all 91 rows, evaluated only on ships with $\geq 6$ samples.}}{7}{}\protected@file@percent }
+\newlabel{tab:well_v1}{{5}{7}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Conclusions}{7}{}\protected@file@percent }
+\bibstyle{acm}
+\bibdata{refs}
+\bibcite{pedregosa2011scikit}{1}
+\bibcite{prokhorenkova2018catboost}{2}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Protocol C, Variant 2: both training and evaluation restricted to ships with $\geq 6$ samples (ship-aware protocol).}}{8}{}\protected@file@percent }
+\newlabel{tab:well_v2}{{6}{8}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Protocol C, Variant 3: all ships below \texttt  {min\_n} samples removed (train and test); ship-aware AUC. The uniform-random null is $0.50 \pm 0.06$--$0.10$ in every row. Rows $\geq 4$, $\geq 5$ and $\geq 6$ give the same subset.}}{8}{}\protected@file@percent }
+\newlabel{tab:well_v3}{{7}{8}{}{}{}}
+\gdef \@abspage@last{8}

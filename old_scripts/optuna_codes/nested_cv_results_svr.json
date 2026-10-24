@@ -1,0 +1,367 @@
+{
+    "svr": {
+        "target": "Legionella",
+        "stage": "nested_cv",
+        "outer_cv": {
+            "scheme": "LeaveOneGroupOut (group=Ship)",
+            "n_folds": 18
+        },
+        "inner_cv": {
+            "scheme": "GroupKFold (group=Ship)",
+            "n_splits": 3,
+            "random_state": 1
+        },
+        "per_fold_results": [
+            {
+                "fold": 1,
+                "test_ships": [
+                    "MT Bartol Ka\u0161i\u0107"
+                ],
+                "best_params": {
+                    "C": 3.188466833138095,
+                    "epsilon": 0.0011082988194457744,
+                    "gamma": "scale",
+                    "kernel": "linear"
+                },
+                "inner_cv_r2": -0.062276803422259906,
+                "outer_test_r2": -64.76654724825701,
+                "outer_test_mae": 137.17561059843064,
+                "outer_test_rmse": 151.1145482189672,
+                "n_train": 85,
+                "n_test": 6
+            },
+            {
+                "fold": 2,
+                "test_ships": [
+                    "MT Biokovo"
+                ],
+                "best_params": {
+                    "C": 894.0269608883937,
+                    "epsilon": 0.05312484961438988,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.037110378116034536,
+                "outer_test_r2": 0.0,
+                "outer_test_mae": 76.7275989844275,
+                "outer_test_rmse": 99.67329542243084,
+                "n_train": 89,
+                "n_test": 2
+            },
+            {
+                "fold": 3,
+                "test_ships": [
+                    "MT Bol"
+                ],
+                "best_params": {
+                    "C": 525.4350368415624,
+                    "epsilon": 0.011378983905535196,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.05765790773697158,
+                "outer_test_r2": -1.7016699473881647,
+                "outer_test_mae": 213.10584776525818,
+                "outer_test_rmse": 237.9098606412149,
+                "n_train": 80,
+                "n_test": 11
+            },
+            {
+                "fold": 4,
+                "test_ships": [
+                    "MT Bra\u010d"
+                ],
+                "best_params": {
+                    "C": 12.342615739129803,
+                    "epsilon": 0.7892685689599196,
+                    "gamma": "auto",
+                    "kernel": "linear"
+                },
+                "inner_cv_r2": -0.07190514622649298,
+                "outer_test_r2": NaN,
+                "outer_test_mae": 11715.599589227388,
+                "outer_test_rmse": 11715.599589227388,
+                "n_train": 90,
+                "n_test": 1
+            },
+            {
+                "fold": 5,
+                "test_ships": [
+                    "MT Brestova"
+                ],
+                "best_params": {
+                    "C": 496.3932910277486,
+                    "epsilon": 0.3053786568847141,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.08085964289128082,
+                "outer_test_r2": NaN,
+                "outer_test_mae": 103.70866549073259,
+                "outer_test_rmse": 103.70866549073259,
+                "n_train": 90,
+                "n_test": 1
+            },
+            {
+                "fold": 6,
+                "test_ships": [
+                    "MT Ilovik"
+                ],
+                "best_params": {
+                    "C": 76.617688389818,
+                    "epsilon": 0.3382008367038622,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.06305733902781858,
+                "outer_test_r2": NaN,
+                "outer_test_mae": 863.536673755149,
+                "outer_test_rmse": 863.536673755149,
+                "n_train": 90,
+                "n_test": 1
+            },
+            {
+                "fold": 7,
+                "test_ships": [
+                    "MT Jadran"
+                ],
+                "best_params": {
+                    "C": 108.5609948661137,
+                    "epsilon": 0.0021961008173403854,
+                    "gamma": "scale",
+                    "kernel": "linear"
+                },
+                "inner_cv_r2": -0.04670198826082098,
+                "outer_test_r2": -2.3634876368323883,
+                "outer_test_mae": 109.49475772169582,
+                "outer_test_rmse": 133.59295361905004,
+                "n_train": 84,
+                "n_test": 7
+            },
+            {
+                "fold": 8,
+                "test_ships": [
+                    "MT Juraj Dalmatinac"
+                ],
+                "best_params": {
+                    "C": 1.309017840036698,
+                    "epsilon": 5.3754545730725445,
+                    "gamma": "auto",
+                    "kernel": "linear"
+                },
+                "inner_cv_r2": -0.09065879327994734,
+                "outer_test_r2": 0.0,
+                "outer_test_mae": 29.208988086450994,
+                "outer_test_rmse": 30.038692962556247,
+                "n_train": 89,
+                "n_test": 2
+            },
+            {
+                "fold": 9,
+                "test_ships": [
+                    "MT Kornati"
+                ],
+                "best_params": {
+                    "C": 266.24908641683703,
+                    "epsilon": 0.06103943813132533,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.09754731940076788,
+                "outer_test_r2": NaN,
+                "outer_test_mae": 7488.6170671579175,
+                "outer_test_rmse": 7488.6170671579175,
+                "n_train": 90,
+                "n_test": 1
+            },
+            {
+                "fold": 10,
+                "test_ships": [
+                    "MT Krk"
+                ],
+                "best_params": {
+                    "C": 138.1263378143251,
+                    "epsilon": 5.4039056748927825,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.061787541814355196,
+                "outer_test_r2": -0.4681216695443635,
+                "outer_test_mae": 2113.638676484881,
+                "outer_test_rmse": 3541.330477448815,
+                "n_train": 88,
+                "n_test": 3
+            },
+            {
+                "fold": 11,
+                "test_ships": [
+                    "MT Lastovo"
+                ],
+                "best_params": {
+                    "C": 980.5660183463871,
+                    "epsilon": 0.38234264194303647,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.024361533189711904,
+                "outer_test_r2": -0.17547697842436283,
+                "outer_test_mae": 1008.2466027002835,
+                "outer_test_rmse": 2219.0284937817523,
+                "n_train": 84,
+                "n_test": 7
+            },
+            {
+                "fold": 12,
+                "test_ships": [
+                    "MT Lo\u0161inj"
+                ],
+                "best_params": {
+                    "C": 2.27190405561335,
+                    "epsilon": 0.9494850920478174,
+                    "gamma": "scale",
+                    "kernel": "linear"
+                },
+                "inner_cv_r2": -0.09746013104329743,
+                "outer_test_r2": 0.0,
+                "outer_test_mae": 18.322641431460262,
+                "outer_test_rmse": 25.31228225076283,
+                "n_train": 81,
+                "n_test": 10
+            },
+            {
+                "fold": 13,
+                "test_ships": [
+                    "MT Marjan"
+                ],
+                "best_params": {
+                    "C": 818.1320676510131,
+                    "epsilon": 0.021860406975498105,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.05156758425115937,
+                "outer_test_r2": 0.0,
+                "outer_test_mae": 73.18233433974676,
+                "outer_test_rmse": 74.01195359112847,
+                "n_train": 88,
+                "n_test": 3
+            },
+            {
+                "fold": 14,
+                "test_ships": [
+                    "MT Mate Balota"
+                ],
+                "best_params": {
+                    "C": 966.9155771100554,
+                    "epsilon": 0.0023071122330133214,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.047428652691614115,
+                "outer_test_r2": 0.3774438389146211,
+                "outer_test_mae": 84.37161147258522,
+                "outer_test_rmse": 110.44011348311142,
+                "n_train": 84,
+                "n_test": 7
+            },
+            {
+                "fold": 15,
+                "test_ships": [
+                    "MT Sis"
+                ],
+                "best_params": {
+                    "C": 738.7913286195471,
+                    "epsilon": 0.00144635766083124,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.05511629185919131,
+                "outer_test_r2": 0.0,
+                "outer_test_mae": 24.415524649536156,
+                "outer_test_rmse": 26.662451819413153,
+                "n_train": 88,
+                "n_test": 3
+            },
+            {
+                "fold": 16,
+                "test_ships": [
+                    "MT Supetar"
+                ],
+                "best_params": {
+                    "C": 743.0950495182585,
+                    "epsilon": 3.4271041802354882,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.04238287996501877,
+                "outer_test_r2": -4.8496416434983685,
+                "outer_test_mae": 102.85784620606937,
+                "outer_test_rmse": 114.01405024039184,
+                "n_train": 88,
+                "n_test": 3
+            },
+            {
+                "fold": 17,
+                "test_ships": [
+                    "MT Tijat"
+                ],
+                "best_params": {
+                    "C": 307.7100774288131,
+                    "epsilon": 0.04830645588221801,
+                    "gamma": "auto",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.06946798473204296,
+                "outer_test_r2": NaN,
+                "outer_test_mae": 30.59389302535537,
+                "outer_test_rmse": 30.59389302535537,
+                "n_train": 90,
+                "n_test": 1
+            },
+            {
+                "fold": 18,
+                "test_ships": [
+                    "MT Ugljan"
+                ],
+                "best_params": {
+                    "C": 51.66839967148191,
+                    "epsilon": 0.025272190629022105,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.02568778564523259,
+                "outer_test_r2": -0.10788714523526166,
+                "outer_test_mae": 403.34766659450054,
+                "outer_test_rmse": 1190.8381694844747,
+                "n_train": 82,
+                "n_test": 9
+            },
+            {
+                "fold": 19,
+                "test_ships": [
+                    "MT Vladimir Nazor"
+                ],
+                "best_params": {
+                    "C": 437.4129267182592,
+                    "epsilon": 0.25921799295204045,
+                    "gamma": "scale",
+                    "kernel": "rbf"
+                },
+                "inner_cv_r2": -0.04312264674567009,
+                "outer_test_r2": -0.1857676527200589,
+                "outer_test_mae": 1074.6968340334565,
+                "outer_test_rmse": 2575.985583277909,
+                "n_train": 78,
+                "n_test": 13
+            }
+        ],
+        "metrics": {
+            "r2_score_mean": NaN,
+            "r2_score_std": NaN,
+            "mae_mean": 1351.0972857750173,
+            "mae_std": 2958.634744424066,
+            "rmse_mean": 1617.4741481525537,
+            "rmse_std": 2991.5923355236714
+        }
+    }
+}

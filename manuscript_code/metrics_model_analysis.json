@@ -1,0 +1,404 @@
+{
+    "meta": {
+        "n": 91,
+        "positives": 28,
+        "threshold": 0.5,
+        "protocol_a": "repeated StratifiedKFold 5x10 (ships ignored; per-sample probs averaged over repeats)",
+        "protocol_b": "Leave-One-Ship-Out (19 folds; ship held out)"
+    },
+    "lr": {
+        "lr_default": {
+            "params": "library defaults; non-default: class_weight='balanced' (LR/SVC), probability=True (SVC), auto_class_weights='Balanced' (CatBoost)",
+            "ships_ignored_A": {
+                "f1": 0.6885245901639344,
+                "precision": 0.6363636363636364,
+                "recall": 0.75,
+                "auc": 0.8214285714285715,
+                "auc_ci95": [
+                    0.7166532258064516,
+                    0.9091699263038548
+                ],
+                "enrichment": {
+                    "top10pct_capture": 28.57142857142857,
+                    "top20pct_capture": 50.0,
+                    "top30pct_capture": 60.71428571428571
+                }
+            },
+            "ships_respected_B": {
+                "f1": 0.59375,
+                "precision": 0.5277777777777778,
+                "recall": 0.6785714285714286,
+                "auc": 0.7879818594104309,
+                "auc_ci95": [
+                    0.7028521202361782,
+                    0.8688086728870628
+                ],
+                "enrichment": {
+                    "top10pct_capture": 25.0,
+                    "top20pct_capture": 39.285714285714285,
+                    "top30pct_capture": 53.57142857142857
+                }
+            },
+            "leakage_gap_auc": 0.033446712018140645
+        }
+    },
+    "svc": {
+        "svc_default": {
+            "params": "library defaults; non-default: class_weight='balanced' (LR/SVC), probability=True (SVC), auto_class_weights='Balanced' (CatBoost)",
+            "ships_ignored_A": {
+                "f1": 0.6792452830188679,
+                "precision": 0.72,
+                "recall": 0.6428571428571429,
+                "auc": 0.8310657596371881,
+                "auc_ci95": [
+                    0.7228009259259259,
+                    0.9253503603540972
+                ],
+                "enrichment": {
+                    "top10pct_capture": 25.0,
+                    "top20pct_capture": 46.42857142857143,
+                    "top30pct_capture": 71.42857142857143
+                }
+            },
+            "ships_respected_B": {
+                "f1": 0.5416666666666666,
+                "precision": 0.65,
+                "recall": 0.4642857142857143,
+                "auc": 0.7925170068027211,
+                "auc_ci95": [
+                    0.6475465543941153,
+                    0.887276326614562
+                ],
+                "enrichment": {
+                    "top10pct_capture": 21.428571428571427,
+                    "top20pct_capture": 46.42857142857143,
+                    "top30pct_capture": 71.42857142857143
+                }
+            },
+            "leakage_gap_auc": 0.038548752834467015
+        }
+    },
+    "catboost": {
+        "catboost_default": {
+            "params": "library defaults; non-default: class_weight='balanced' (LR/SVC), probability=True (SVC), auto_class_weights='Balanced' (CatBoost)",
+            "ships_ignored_A": {
+                "f1": 0.6792452830188679,
+                "precision": 0.72,
+                "recall": 0.6428571428571429,
+                "auc": 0.8356009070294784,
+                "auc_ci95": [
+                    0.7267452640778533,
+                    0.9270833333333333
+                ],
+                "enrichment": {
+                    "top10pct_capture": 25.0,
+                    "top20pct_capture": 50.0,
+                    "top30pct_capture": 71.42857142857143
+                }
+            },
+            "ships_respected_B": {
+                "f1": 0.5490196078431373,
+                "precision": 0.6086956521739131,
+                "recall": 0.5,
+                "auc": 0.7414965986394557,
+                "auc_ci95": [
+                    0.5916992651166038,
+                    0.8635279580359074
+                ],
+                "enrichment": {
+                    "top10pct_capture": 28.57142857142857,
+                    "top20pct_capture": 46.42857142857143,
+                    "top30pct_capture": 64.28571428571429
+                }
+            },
+            "leakage_gap_auc": 0.0941043083900227
+        }
+    },
+    "paired_auc_diff_B": {
+        "svc_minus_lr": {
+            "diff": 0.0045351473922902175,
+            "ci95": [
+                -0.13173519174192674,
+                0.12096950467124969
+            ]
+        },
+        "svc_minus_catboost": {
+            "diff": 0.05102040816326536,
+            "ci95": [
+                -0.035333559782608576,
+                0.13083779694933773
+            ]
+        },
+        "lr_minus_catboost": {
+            "diff": 0.046485260770975145,
+            "ci95": [
+                -0.09672550091074694,
+                0.1848174442190669
+            ]
+        }
+    },
+    "baselines": {
+        "constant_negative": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "auc": 0.5
+        },
+        "constant_positive": {
+            "f1": 0.47058823529411764,
+            "precision": 0.3076923076923077,
+            "recall": 1.0,
+            "auc": 0.5
+        },
+        "uniform_random": {
+            "A": {
+                "f1": {
+                    "mean": 0.37616976528710677,
+                    "std": 0.061373481684412964
+                },
+                "precision": {
+                    "mean": 0.30519057326306054,
+                    "std": 0.04865346244533276
+                },
+                "recall": {
+                    "mean": 0.4936428571428571,
+                    "std": 0.09270809466452501
+                },
+                "auc": {
+                    "mean": 0.4960283446712018,
+                    "std": 0.06633334743154283
+                }
+            },
+            "B": {
+                "f1": {
+                    "mean": 0.3764803312847885,
+                    "std": 0.064017583975088
+                },
+                "precision": {
+                    "mean": 0.3054548857365303,
+                    "std": 0.04977609472664042
+                },
+                "recall": {
+                    "mean": 0.494,
+                    "std": 0.09817061366699864
+                },
+                "auc": {
+                    "mean": 0.495859410430839,
+                    "std": 0.06690169532628966
+                }
+            }
+        },
+        "stratified_random": {
+            "A": {
+                "f1": {
+                    "mean": 0.3049273967981913,
+                    "std": 0.07765221418657395
+                },
+                "precision": {
+                    "mean": 0.30725615485576385,
+                    "std": 0.07478068309899727
+                },
+                "recall": {
+                    "mean": 0.30635714285714283,
+                    "std": 0.08780134697493111
+                },
+                "auc": {
+                    "mean": 0.49994047619047616,
+                    "std": 0.052466001631156285
+                }
+            },
+            "B": {
+                "f1": {
+                    "mean": 0.2937517262170488,
+                    "std": 0.07644424882992769
+                },
+                "precision": {
+                    "mean": 0.2939491648400346,
+                    "std": 0.07325311454583476
+                },
+                "recall": {
+                    "mean": 0.29728571428571426,
+                    "std": 0.08697747773218685
+                },
+                "auc": {
+                    "mean": 0.49002380952380953,
+                    "std": 0.05285630927890302
+                }
+            }
+        },
+        "n_repeats": 500
+    },
+    "per_ship": [
+        {
+            "ship": "MT Bartol Ka\u0161i\u0107",
+            "n": 6,
+            "pos": 1,
+            "pred_lr": 0.725,
+            "pred_svc": 0.439,
+            "pred_catboost": 0.435,
+            "obs_rate": 0.167
+        },
+        {
+            "ship": "MT Biokovo",
+            "n": 2,
+            "pos": 0,
+            "pred_lr": 0.676,
+            "pred_svc": 0.524,
+            "pred_catboost": 0.491,
+            "obs_rate": 0.0
+        },
+        {
+            "ship": "MT Bol",
+            "n": 11,
+            "pos": 3,
+            "pred_lr": 0.143,
+            "pred_svc": 0.177,
+            "pred_catboost": 0.286,
+            "obs_rate": 0.273
+        },
+        {
+            "ship": "MT Bra\u010d",
+            "n": 1,
+            "pos": 1,
+            "pred_lr": 0.415,
+            "pred_svc": 0.642,
+            "pred_catboost": 0.858,
+            "obs_rate": 1.0
+        },
+        {
+            "ship": "MT Brestova",
+            "n": 1,
+            "pos": 0,
+            "pred_lr": 0.123,
+            "pred_svc": 0.309,
+            "pred_catboost": 0.572,
+            "obs_rate": 0.0
+        },
+        {
+            "ship": "MT Ilovik",
+            "n": 1,
+            "pos": 1,
+            "pred_lr": 0.634,
+            "pred_svc": 0.299,
+            "pred_catboost": 0.498,
+            "obs_rate": 1.0
+        },
+        {
+            "ship": "MT Jadran",
+            "n": 7,
+            "pos": 2,
+            "pred_lr": 0.433,
+            "pred_svc": 0.468,
+            "pred_catboost": 0.542,
+            "obs_rate": 0.286
+        },
+        {
+            "ship": "MT Juraj Dalmatinac",
+            "n": 2,
+            "pos": 0,
+            "pred_lr": 0.031,
+            "pred_svc": 0.264,
+            "pred_catboost": 0.308,
+            "obs_rate": 0.0
+        },
+        {
+            "ship": "MT Kornati",
+            "n": 1,
+            "pos": 1,
+            "pred_lr": 0.99,
+            "pred_svc": 0.443,
+            "pred_catboost": 0.526,
+            "obs_rate": 1.0
+        },
+        {
+            "ship": "MT Krk",
+            "n": 3,
+            "pos": 1,
+            "pred_lr": 0.508,
+            "pred_svc": 0.485,
+            "pred_catboost": 0.488,
+            "obs_rate": 0.333
+        },
+        {
+            "ship": "MT Lastovo",
+            "n": 7,
+            "pos": 5,
+            "pred_lr": 0.524,
+            "pred_svc": 0.363,
+            "pred_catboost": 0.438,
+            "obs_rate": 0.714
+        },
+        {
+            "ship": "MT Lo\u0161inj",
+            "n": 10,
+            "pos": 0,
+            "pred_lr": 0.32,
+            "pred_svc": 0.246,
+            "pred_catboost": 0.298,
+            "obs_rate": 0.0
+        },
+        {
+            "ship": "MT Marjan",
+            "n": 3,
+            "pos": 0,
+            "pred_lr": 0.002,
+            "pred_svc": 0.072,
+            "pred_catboost": 0.098,
+            "obs_rate": 0.0
+        },
+        {
+            "ship": "MT Mate Balota",
+            "n": 7,
+            "pos": 1,
+            "pred_lr": 0.388,
+            "pred_svc": 0.364,
+            "pred_catboost": 0.378,
+            "obs_rate": 0.143
+        },
+        {
+            "ship": "MT Sis",
+            "n": 3,
+            "pos": 0,
+            "pred_lr": 0.619,
+            "pred_svc": 0.265,
+            "pred_catboost": 0.535,
+            "obs_rate": 0.0
+        },
+        {
+            "ship": "MT Supetar",
+            "n": 3,
+            "pos": 3,
+            "pred_lr": 0.509,
+            "pred_svc": 0.511,
+            "pred_catboost": 0.582,
+            "obs_rate": 1.0
+        },
+        {
+            "ship": "MT Tijat",
+            "n": 1,
+            "pos": 1,
+            "pred_lr": 0.974,
+            "pred_svc": 0.602,
+            "pred_catboost": 0.448,
+            "obs_rate": 1.0
+        },
+        {
+            "ship": "MT Ugljan",
+            "n": 9,
+            "pos": 1,
+            "pred_lr": 0.276,
+            "pred_svc": 0.158,
+            "pred_catboost": 0.191,
+            "obs_rate": 0.111
+        },
+        {
+            "ship": "MT Vladimir Nazor",
+            "n": 13,
+            "pos": 7,
+            "pred_lr": 0.551,
+            "pred_svc": 0.464,
+            "pred_catboost": 0.477,
+            "obs_rate": 0.538
+        }
+    ]
+}
