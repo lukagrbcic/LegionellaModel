@@ -52,7 +52,7 @@ df = pd.read_csv(csv_path)
 
 target = "Legionella"
 ship_col = "Ship"
-all_to_drop = ["Legionella", "UBB37", "UBB22", "Be", "Al", "Ag", "Pb", "Ni", "Ship"]
+all_to_drop = ["Legionella", "UBB37", "UBB22", "Be", "Al", "Ag", "Temp_mjerenja", "Pb", "Ni", "Ship"]
 
 X = df.drop(columns=all_to_drop, errors="ignore").apply(pd.to_numeric, errors="coerce")
 y = (pd.to_numeric(df[target], errors="coerce") > 0).astype(int)
