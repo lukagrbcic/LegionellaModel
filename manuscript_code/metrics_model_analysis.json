@@ -230,7 +230,7 @@
     },
     "per_ship": [
         {
-            "ship": "MT Bartol Ka\u0161i\u0107",
+            "ship": "Vessel1",
             "n": 6,
             "pos": 1,
             "pred_lr": 0.722,
@@ -239,7 +239,7 @@
             "obs_rate": 0.167
         },
         {
-            "ship": "MT Biokovo",
+            "ship": "Vessel10",
             "n": 2,
             "pos": 0,
             "pred_lr": 0.615,
@@ -248,7 +248,7 @@
             "obs_rate": 0.0
         },
         {
-            "ship": "MT Bol",
+            "ship": "Vessel11",
             "n": 11,
             "pos": 3,
             "pred_lr": 0.16,
@@ -257,7 +257,7 @@
             "obs_rate": 0.273
         },
         {
-            "ship": "MT Bra\u010d",
+            "ship": "Vessel12",
             "n": 1,
             "pos": 1,
             "pred_lr": 0.429,
@@ -266,7 +266,7 @@
             "obs_rate": 1.0
         },
         {
-            "ship": "MT Brestova",
+            "ship": "Vessel13",
             "n": 1,
             "pos": 0,
             "pred_lr": 0.114,
@@ -275,7 +275,7 @@
             "obs_rate": 0.0
         },
         {
-            "ship": "MT Ilovik",
+            "ship": "Vessel14",
             "n": 1,
             "pos": 1,
             "pred_lr": 0.637,
@@ -284,7 +284,7 @@
             "obs_rate": 1.0
         },
         {
-            "ship": "MT Jadran",
+            "ship": "Vessel15",
             "n": 7,
             "pos": 2,
             "pred_lr": 0.438,
@@ -293,7 +293,7 @@
             "obs_rate": 0.286
         },
         {
-            "ship": "MT Juraj Dalmatinac",
+            "ship": "Vessel16",
             "n": 2,
             "pos": 0,
             "pred_lr": 0.032,
@@ -302,7 +302,7 @@
             "obs_rate": 0.0
         },
         {
-            "ship": "MT Kornati",
+            "ship": "Vessel17",
             "n": 1,
             "pos": 1,
             "pred_lr": 0.99,
@@ -311,7 +311,7 @@
             "obs_rate": 1.0
         },
         {
-            "ship": "MT Krk",
+            "ship": "Vessel18",
             "n": 3,
             "pos": 1,
             "pred_lr": 0.512,
@@ -320,7 +320,7 @@
             "obs_rate": 0.333
         },
         {
-            "ship": "MT Lastovo",
+            "ship": "Vessel19",
             "n": 7,
             "pos": 5,
             "pred_lr": 0.528,
@@ -329,7 +329,7 @@
             "obs_rate": 0.714
         },
         {
-            "ship": "MT Lo\u0161inj",
+            "ship": "Vessel2",
             "n": 10,
             "pos": 0,
             "pred_lr": 0.318,
@@ -338,7 +338,7 @@
             "obs_rate": 0.0
         },
         {
-            "ship": "MT Marjan",
+            "ship": "Vessel3",
             "n": 3,
             "pos": 0,
             "pred_lr": 0.002,
@@ -347,7 +347,7 @@
             "obs_rate": 0.0
         },
         {
-            "ship": "MT Mate Balota",
+            "ship": "Vessel4",
             "n": 7,
             "pos": 1,
             "pred_lr": 0.385,
@@ -356,7 +356,7 @@
             "obs_rate": 0.143
         },
         {
-            "ship": "MT Sis",
+            "ship": "Vessel5",
             "n": 3,
             "pos": 0,
             "pred_lr": 0.575,
@@ -365,7 +365,7 @@
             "obs_rate": 0.0
         },
         {
-            "ship": "MT Supetar",
+            "ship": "Vessel6",
             "n": 3,
             "pos": 3,
             "pred_lr": 0.512,
@@ -374,7 +374,7 @@
             "obs_rate": 1.0
         },
         {
-            "ship": "MT Tijat",
+            "ship": "Vessel7",
             "n": 1,
             "pos": 1,
             "pred_lr": 0.973,
@@ -383,7 +383,7 @@
             "obs_rate": 1.0
         },
         {
-            "ship": "MT Ugljan",
+            "ship": "Vessel8",
             "n": 9,
             "pos": 1,
             "pred_lr": 0.278,
@@ -392,7 +392,7 @@
             "obs_rate": 0.111
         },
         {
-            "ship": "MT Vladimir Nazor",
+            "ship": "Vessel9",
             "n": 13,
             "pos": 7,
             "pred_lr": 0.535,

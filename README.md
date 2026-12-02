@@ -20,7 +20,7 @@ This repository covers the machine-learning part of the paper (Methods 2.6.3, Re
 
 ## Data
 
-`data_category.csv` contains one row per water sample. The paper describes 100 samples from 19 vessels; the machine-learning analysis uses the 91 samples with complete predictor data (28 Legionella-positive and 63 negative). `Legionella` is the Legionella concentration in CFU/L and is binarized as positive when `> 0`. `Ship` identifies the vessel and is used only for grouping in the cross-validation protocols.
+`data_category.csv` contains one row per water sample. The paper describes 100 samples from 19 vessels; the machine-learning analysis uses the 91 samples with complete predictor data (28 Legionella-positive and 63 negative). `Legionella` is the Legionella concentration in CFU/L and is binarized as positive when `> 0`. `Ship` identifies the vessel using pseudonyms `Vessel1` through `Vessel19` and is used only for grouping in the cross-validation protocols. The same pseudonyms appear in the per-vessel output.
 
 The scripts use the following 18 predictors:
 
@@ -154,6 +154,5 @@ The uniform random baseline AUC is approximately 0.50 at every threshold.
 - Cross-validation partitions use `random_state=42 + repeat`; the SVC and CatBoost use `random_state`/`random_seed=42`; bootstrap and baseline resampling use seed 0.
 - On the versions listed above, both scripts regenerate the committed JSON files exactly. Minor last-digit differences may occur with other library versions or platforms, particularly for CatBoost (threading) and percentile-based bootstrap intervals.
 - `tuned_hyperparams.json` is not used by either script. It records the library-default hyperparameters; the final analysis performs no hyperparameter tuning.
-
 
 
