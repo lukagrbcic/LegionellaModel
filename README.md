@@ -153,6 +153,4 @@ The uniform random baseline AUC is approximately 0.50 at every threshold.
 
 - Cross-validation partitions use `random_state=42 + repeat`; the SVC and CatBoost use `random_state`/`random_seed=42`; bootstrap and baseline resampling use seed 0.
 - On the versions listed above, both scripts regenerate the committed JSON files exactly. Minor last-digit differences may occur with other library versions or platforms, particularly for CatBoost (threading) and percentile-based bootstrap intervals.
-- `tuned_hyperparams.json` is not used by either script. It records the library-default hyperparameters; the final analysis performs no hyperparameter tuning.
-
 
